@@ -1,7 +1,7 @@
 {
   "success": true,
   "source": "Google Sheets published CSV",
-  "updatedAt": "2026-11-28T12:27:52.344494+00:00",
+  "updatedAt": "2026-11-28T20:29:54.228020+00:00",
   "data": [
     {
       "name": "اتحاد مصطفی",
@@ -25,7 +25,7 @@
       "hq": 15,
       "fr": 3,
       "contracts": 18,
-      "newHQ": 0,
+      "newHQ": 1,
       "newFr": 0,
       "completing": 1,
       "negotiating": 3,
@@ -45,7 +45,7 @@
       "contracts": 22,
       "newHQ": 0,
       "newFr": 2,
-      "completing": 6,
+      "completing": 5,
       "negotiating": 0,
       "properties": [
         "6"
@@ -71,10 +71,10 @@
       "exec": "محسنی مجید",
       "target": 29,
       "hq": 6,
-      "fr": 9,
-      "contracts": 15,
+      "fr": 10,
+      "contracts": 16,
       "newHQ": 0,
-      "newFr": 0,
+      "newFr": 1,
       "completing": 13,
       "negotiating": 1,
       "properties": [
@@ -229,11 +229,11 @@
       "exec": "حسینی نسب عماد",
       "target": 35,
       "hq": 7,
-      "fr": 8,
-      "contracts": 15,
+      "fr": 9,
+      "contracts": 16,
       "newHQ": 0,
-      "newFr": 0,
-      "completing": 9,
+      "newFr": 1,
+      "completing": 10,
       "negotiating": 2,
       "properties": [
         "5",
@@ -332,10 +332,10 @@
       "exec": "محسنی مجید",
       "target": 26,
       "hq": 4,
-      "fr": 6,
-      "contracts": 10,
-      "newHQ": 0,
-      "newFr": 0,
+      "fr": 7,
+      "contracts": 11,
+      "newHQ": 1,
+      "newFr": 1,
       "completing": 6,
       "negotiating": 6,
       "properties": [
