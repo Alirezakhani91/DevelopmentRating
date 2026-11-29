@@ -3,35 +3,48 @@
 
 /* Commitment storytelling — November redesign */
 .commitgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}.commitgrid.single{grid-template-columns:minmax(0,1fr)}.commitgrid:empty{display:none}
-.promise2{min-width:0;border:1px solid #355477;border-radius:18px;padding:18px;background:linear-gradient(125deg,#14273e,#0e1724 75%);display:flex;flex-direction:column;gap:14px}
-.promise2.month{background:linear-gradient(125deg,#29251c,#111924 75%);border-color:#645339}
-.promise2-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.promise2-kicker{font-size:22px;font-weight:950;color:#a4d1ff}
-.promise2.month .promise2-kicker{color:#ffde96}
-.promise2-state{padding:6px 12px;border-radius:30px;border:1px solid #3a5674;color:#bad0e8;font-size:13px;font-weight:900;white-space:nowrap}
-.promise2-state.positive{color:#67e7b0;border-color:#28624c;background:#113a2e}
-.promise2-state.negative{color:#ff9aaa;border-color:#84414d;background:#411a27}
-.promise2-metrics{display:grid;gap:12px}
+.promise2{position:relative;isolation:isolate;overflow:hidden;min-width:0;border:1px solid rgba(105,148,197,.38);border-radius:26px;padding:22px;background:
+radial-gradient(1200px 260px at 0% 0%,rgba(81,170,255,.18),transparent 50%),
+radial-gradient(420px 240px at 100% 100%,rgba(0,229,255,.09),transparent 55%),
+linear-gradient(135deg,#152b46 0%,#0f1b2a 58%,#0a1420 100%);
+box-shadow:0 22px 44px rgba(1,8,18,.38),inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 0 rgba(255,255,255,.02);display:flex;flex-direction:column;gap:16px;transform-style:preserve-3d}
+.promise2::before{content:"";position:absolute;inset:0 auto auto 0;width:180px;height:180px;border-radius:0 0 180px 0;background:radial-gradient(circle at 20% 20%,rgba(137,206,255,.30),rgba(137,206,255,0) 70%);pointer-events:none;z-index:0}
+.promise2::after{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,0));opacity:.65;pointer-events:none;z-index:0}
+.promise2.month{border-color:rgba(205,164,87,.42);background:
+radial-gradient(1200px 260px at 0% 0%,rgba(255,190,92,.16),transparent 50%),
+radial-gradient(420px 240px at 100% 100%,rgba(255,164,55,.08),transparent 55%),
+linear-gradient(135deg,#2a2316 0%,#151d28 58%,#0b1420 100%);
+box-shadow:0 22px 44px rgba(14,9,2,.36),inset 0 1px 0 rgba(255,244,212,.06),inset 0 -1px 0 rgba(255,255,255,.02)}
+.promise2>*{position:relative;z-index:1}
+.promise2-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+.promise2-kicker{font-size:26px;font-weight:980;letter-spacing:-.02em;color:#baddff;text-shadow:0 6px 18px rgba(65,155,255,.16)}
+.promise2.month .promise2-kicker{color:#ffe09c;text-shadow:0 6px 18px rgba(255,177,55,.14)}
+.promise2-state{padding:8px 14px;border-radius:999px;border:1px solid rgba(124,160,194,.34);background:linear-gradient(180deg,rgba(15,37,60,.80),rgba(10,23,38,.76));box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 18px rgba(0,0,0,.18);color:#c9def7;font-size:13px;font-weight:900;white-space:nowrap}
+.promise2-state.positive{color:#7cf0b8;border-color:#2f7056;background:linear-gradient(180deg,rgba(16,57,44,.94),rgba(11,37,29,.92))}
+.promise2-state.negative{color:#ffabb7;border-color:#8a4653;background:linear-gradient(180deg,rgba(71,27,37,.95),rgba(41,16,24,.93))}
+.promise2-metrics{display:grid;gap:14px;perspective:1200px}
 .promise2-metrics.week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .promise2-metrics.month-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.promise2-cardstat{border:1px solid #2d4663;border-radius:16px;background:rgba(8,20,34,.72);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;min-height:112px}
-.promise2-cardstat.accent{background:linear-gradient(180deg,rgba(10,27,44,.92),rgba(9,23,36,.92));border-color:#466486;box-shadow:0 0 0 1px rgba(255,255,255,.02) inset}
-.promise2-cardstat .label{font-size:14px;font-weight:800;color:#a8bbd1;line-height:1.6}
-.promise2-cardstat .value{font-size:64px;font-weight:950;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums;margin-top:10px}
+.promise2-cardstat{position:relative;overflow:hidden;border:1px solid rgba(82,122,163,.34);border-radius:20px;background:linear-gradient(180deg,rgba(9,22,37,.88),rgba(6,16,28,.96));padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;box-shadow:0 16px 28px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 0 rgba(255,255,255,.02);transform:translateY(0);transition:transform .2s ease, box-shadow .2s ease}
+.promise2-cardstat::before{content:"";position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0));pointer-events:none}
+.promise2-cardstat::after{content:"";position:absolute;top:14px;left:14px;width:46px;height:4px;border-radius:999px;background:rgba(255,255,255,.18);pointer-events:none}
+.promise2-cardstat.accent{background:linear-gradient(180deg,rgba(17,35,55,.96),rgba(10,23,37,.98));border-color:rgba(100,138,180,.42);box-shadow:0 20px 34px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.03) inset}
+.promise2.month .promise2-cardstat.accent{background:linear-gradient(180deg,rgba(49,37,20,.96),rgba(15,23,35,.98));border-color:rgba(177,134,67,.40)}
+.promise2-cardstat .label{font-size:15px;font-weight:800;color:#b4c6d8;line-height:1.7}
+.promise2-cardstat .value{font-size:74px;font-weight:980;line-height:1;color:#fff;font-variant-numeric:tabular-nums;margin-top:8px;text-shadow:0 10px 22px rgba(0,0,0,.22)}
 .promise2-cardstat .value small{font-size:15px;color:#b8c9da;font-weight:700}
-.promise2-cardstat.accent .value{font-size:72px;color:#f7cd80}
-.promise2.month .promise2-cardstat.accent .value{color:#ffd67a}
-.promise2-cardstat.positive .value{color:#64eab3}
-.promise2-cardstat.warning .value{color:#ffce6b}
-.promise2-cardstat.info .value{color:#8dc3ff}
-.promise2-summary{border-top:1px solid #334357;padding-top:12px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.promise2-summary .main{font-size:15px;color:#dfeafb;font-weight:800}
+.promise2-cardstat.accent .value{font-size:88px;color:#ffd06b}
+.promise2-cardstat.positive .value{color:#5be1ab}
+.promise2-cardstat.warning .value{color:#ffcd6d}
+.promise2-cardstat.info .value{color:#83bdff}
+.promise2-summary{border-top:1px solid rgba(83,106,130,.42);border-radius:16px;padding:14px 16px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;background:linear-gradient(180deg,rgba(255,255,255,.015),rgba(255,255,255,0));margin-top:2px}
+.promise2-summary .main{font-size:17px;color:#f3f7fd;font-weight:900}
 .promise2-summary .sub{font-size:13px;color:#9fb2c7}
-.promise2-missing{min-height:97px;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.promise2-missing b{font-size:22px;color:#d6e1f0}.promise2-missing span,.promise2-hint{font-size:13px;color:#9aafc7;margin:0}
-@media(max-width:1300px){.commitgrid{grid-template-columns:1fr 1fr}.promise2-metrics.month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.promise2-cardstat .value{font-size:58px}.promise2-cardstat.accent .value{font-size:64px}}
+.promise2-missing{min-height:108px;display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px dashed rgba(121,151,181,.34);border-radius:18px;padding:14px 16px;background:rgba(8,18,30,.45)}
+.promise2-missing b{font-size:24px;color:#d6e1f0}.promise2-missing span,.promise2-hint{font-size:13px;color:#9aafc7;margin:0}
+@media(max-width:1300px){.commitgrid{grid-template-columns:1fr 1fr}.promise2-metrics.month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.promise2-cardstat .value{font-size:66px}.promise2-cardstat.accent .value{font-size:74px}}
 @media(max-width:920px){.commitgrid{grid-template-columns:1fr}.promise2-metrics.month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.promise2{padding:14px}.promise2-kicker{font-size:19px}.promise2-metrics.week-grid,.promise2-metrics.month-grid{grid-template-columns:1fr 1fr}.promise2-cardstat{min-height:94px;padding:12px}.promise2-cardstat .label{font-size:13px}.promise2-cardstat .value{font-size:46px}.promise2-cardstat.accent .value{font-size:52px}.promise2-summary{align-items:flex-start}}
+@media(max-width:620px){.promise2{padding:16px;border-radius:22px}.promise2-kicker{font-size:22px}.promise2-metrics.week-grid,.promise2-metrics.month-grid{grid-template-columns:1fr 1fr}.promise2-cardstat{min-height:104px;padding:13px 14px;border-radius:18px}.promise2-cardstat .label{font-size:13px}.promise2-cardstat .value{font-size:52px}.promise2-cardstat.accent .value{font-size:60px}.promise2-summary{align-items:flex-start;padding:12px 12px 0}}
 </style></head><body><main class="app">
 <header class="header"><div class="brand"><span class="logo">🏁</span><div><strong>Daily Market — Commitment Championship</strong><div class="small">پایش عملکرد توسعه و پاسخ‌گویی به تعهدات مناطق</div></div></div><div class="actions"><span class="state" id="status">در حال دریافت...</span><span class="pill" id="updated">—</span><button class="btn green" id="refreshBtn" onclick="refresh(true)">↻ بروزرسانی فوری</button><button class="btn" onclick="openWorkflow()">اجرای آپدیت GitHub</button></div></header>
 <div class="intro"><div class="eyebrow">EXECUTIVE PERFORMANCE & COMMITMENT CENTER</div><h1>قهرمانی توسعه مناطق | عملکرد و تعهد</h1><p>تحقق واقعی هدف سالانه در کنار فاصله هر منطقه تا تعهد اعلام‌شده در جلسات پیگیری</p></div>
