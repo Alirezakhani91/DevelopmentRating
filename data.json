@@ -1,7 +1,8 @@
 {
   "success": true,
   "source": "Google Sheets published CSV",
-  "updatedAt": "2026-11-29T01:34:21.751636+00:00",
+  "updatedAt": "2026-11-29T17:44:00+00:00",
+  "signature": "dc6fc7415da13317d07e4ae8ccbe1a97c27765c1396d5be5ab37d2a75f9675b2",
   "data": [
     {
       "name": "اتحاد مصطفی",
@@ -10,13 +11,12 @@
       "hq": 19,
       "fr": 5,
       "contracts": 24,
-      "newHQ": 0,
-      "newFr": 0,
-      "completing": 2,
-      "negotiating": 0,
-      "properties": [
-        "5"
-      ]
+      "remaining": 8,
+      "completing": 1,
+      "weeklyCommit": 1,
+      "monthlyCommit": null,
+      "weeklyPlannedRemaining": 7,
+      "monthlyPlannedRemaining": null
     },
     {
       "name": "بهنان مسعود",
@@ -25,16 +25,12 @@
       "hq": 15,
       "fr": 3,
       "contracts": 18,
-      "newHQ": 1,
-      "newFr": 0,
+      "remaining": 9,
       "completing": 1,
-      "negotiating": 3,
-      "properties": [
-        "7",
-        "رودکی",
-        "میدان آزادی",
-        "شمس آبادی"
-      ]
+      "weeklyCommit": 3,
+      "monthlyCommit": 10,
+      "weeklyPlannedRemaining": 7,
+      "monthlyPlannedRemaining": 0
     },
     {
       "name": "بهادری مرتضی",
@@ -43,13 +39,12 @@
       "hq": 13,
       "fr": 9,
       "contracts": 22,
-      "newHQ": 0,
-      "newFr": 2,
-      "completing": 5,
-      "negotiating": 0,
-      "properties": [
-        "6"
-      ]
+      "remaining": 12,
+      "completing": 4,
+      "weeklyCommit": 1,
+      "monthlyCommit": 5,
+      "weeklyPlannedRemaining": 11,
+      "monthlyPlannedRemaining": 7
     },
     {
       "name": "اثنی عشری حسین",
@@ -58,13 +53,12 @@
       "hq": 2,
       "fr": 12,
       "contracts": 14,
-      "newHQ": 0,
-      "newFr": 0,
+      "remaining": 10,
       "completing": 3,
-      "negotiating": 0,
-      "properties": [
-        "9"
-      ]
+      "weeklyCommit": 4,
+      "monthlyCommit": 5,
+      "weeklyPlannedRemaining": 6,
+      "monthlyPlannedRemaining": 5
     },
     {
       "name": "مرزبان یزدان",
@@ -73,14 +67,12 @@
       "hq": 6,
       "fr": 10,
       "contracts": 16,
-      "newHQ": 0,
-      "newFr": 1,
-      "completing": 13,
-      "negotiating": 1,
-      "properties": [
-        "8",
-        "خ شاهد"
-      ]
+      "remaining": 13,
+      "completing": 12,
+      "weeklyCommit": 2,
+      "monthlyCommit": null,
+      "weeklyPlannedRemaining": 12,
+      "monthlyPlannedRemaining": null
     },
     {
       "name": "حسن زاده سید امین",
@@ -89,14 +81,12 @@
       "hq": 10,
       "fr": 5,
       "contracts": 15,
-      "newHQ": 0,
-      "newFr": 0,
+      "remaining": 15,
       "completing": 5,
-      "negotiating": 1,
-      "properties": [
-        "6",
-        "کله رود"
-      ]
+      "weeklyCommit": null,
+      "monthlyCommit": 6,
+      "weeklyPlannedRemaining": null,
+      "monthlyPlannedRemaining": 9
     },
     {
       "name": "جعفری رضا",
@@ -105,18 +95,12 @@
       "hq": 17,
       "fr": 1,
       "contracts": 18,
-      "newHQ": 1,
-      "newFr": 0,
+      "remaining": 18,
       "completing": 5,
-      "negotiating": 5,
-      "properties": [
-        "13",
-        "شیخ هادی",
-        "هلال احمر",
-        "17 شهریور",
-        "میدان هلال احمر",
-        "گلشن دوست"
-      ]
+      "weeklyCommit": 2,
+      "monthlyCommit": 8,
+      "weeklyPlannedRemaining": 16,
+      "monthlyPlannedRemaining": 10
     },
     {
       "name": "کلالی مهیار",
@@ -125,17 +109,12 @@
       "hq": 14,
       "fr": 7,
       "contracts": 21,
-      "newHQ": 0,
-      "newFr": 0,
+      "remaining": 24,
       "completing": 1,
-      "negotiating": 4,
-      "properties": [
-        "8",
-        "احمدآباد",
-        "خاقانی",
-        "عبادی",
-        "پیروزی"
-      ]
+      "weeklyCommit": 4,
+      "monthlyCommit": null,
+      "weeklyPlannedRemaining": 20,
+      "monthlyPlannedRemaining": null
     },
     {
       "name": "یزد",
@@ -144,32 +123,26 @@
       "hq": 7,
       "fr": 1,
       "contracts": 8,
-      "newHQ": 0,
-      "newFr": 1,
+      "remaining": 7,
       "completing": 1,
-      "negotiating": 1,
-      "properties": [
-        "میدان حج"
-      ]
+      "weeklyCommit": null,
+      "monthlyCommit": 4,
+      "weeklyPlannedRemaining": null,
+      "monthlyPlannedRemaining": 3
     },
     {
       "name": "منجزی وند رضا",
       "exec": "محالی میثم",
       "target": 24,
-      "hq": 9,
+      "hq": 10,
       "fr": 1,
-      "contracts": 10,
-      "newHQ": 0,
-      "newFr": 0,
-      "completing": 1,
-      "negotiating": 4,
-      "properties": [
-        "5",
-        "ملک شهر",
-        "علامه",
-        "چهار راه فرسان",
-        "24 متری"
-      ]
+      "contracts": 11,
+      "remaining": 13,
+      "completing": 2,
+      "weeklyCommit": 3,
+      "monthlyCommit": 10,
+      "weeklyPlannedRemaining": 11,
+      "monthlyPlannedRemaining": 4
     },
     {
       "name": "فارسی علی",
@@ -178,16 +151,12 @@
       "hq": 1,
       "fr": 8,
       "contracts": 9,
-      "newHQ": 0,
-      "newFr": 1,
+      "remaining": 9,
       "completing": 4,
-      "negotiating": 3,
-      "properties": [
-        "6",
-        "علوی",
-        "امام خمینی",
-        "الیگودرز مدرس"
-      ]
+      "weeklyCommit": 2,
+      "monthlyCommit": null,
+      "weeklyPlannedRemaining": 7,
+      "monthlyPlannedRemaining": null
     },
     {
       "name": "علی محمدی ساسان",
@@ -196,14 +165,12 @@
       "hq": 8,
       "fr": 4,
       "contracts": 12,
-      "newHQ": 0,
-      "newFr": 0,
-      "completing": 6,
-      "negotiating": 1,
-      "properties": [
-        "5",
-        "اهواز"
-      ]
+      "remaining": 16,
+      "completing": 5,
+      "weeklyCommit": 2,
+      "monthlyCommit": 6,
+      "weeklyPlannedRemaining": 14,
+      "monthlyPlannedRemaining": 10
     },
     {
       "name": "جمشیدی محمد",
@@ -212,34 +179,26 @@
       "hq": 12,
       "fr": 0,
       "contracts": 12,
-      "newHQ": 0,
-      "newFr": 0,
+      "remaining": 16,
       "completing": 1,
-      "negotiating": 4,
-      "properties": [
-        "8",
-        "شمشیری",
-        "گیشا",
-        "شاه پروری",
-        "دریاچه چیتگر"
-      ]
+      "weeklyCommit": 2,
+      "monthlyCommit": 7,
+      "weeklyPlannedRemaining": 14,
+      "monthlyPlannedRemaining": 9
     },
     {
       "name": "عابد مجتبی",
       "exec": "حسینی نسب عماد",
       "target": 35,
-      "hq": 7,
+      "hq": 8,
       "fr": 9,
-      "contracts": 16,
-      "newHQ": 0,
-      "newFr": 1,
+      "contracts": 17,
+      "remaining": 18,
       "completing": 10,
-      "negotiating": 2,
-      "properties": [
-        "5",
-        "خسروی",
-        "بوشهر جمهوری"
-      ]
+      "weeklyCommit": 2,
+      "monthlyCommit": 15,
+      "weeklyPlannedRemaining": 18,
+      "monthlyPlannedRemaining": 5
     },
     {
       "name": "سلمان زاده کیوان",
@@ -248,16 +207,12 @@
       "hq": 17,
       "fr": 6,
       "contracts": 23,
-      "newHQ": 0,
-      "newFr": 1,
+      "remaining": 29,
       "completing": 2,
-      "negotiating": 3,
-      "properties": [
-        "11",
-        "شهرک شاهد",
-        "کرج فردوسی",
-        "جاده ملارد"
-      ]
+      "weeklyCommit": 3,
+      "monthlyCommit": 9,
+      "weeklyPlannedRemaining": 26,
+      "monthlyPlannedRemaining": 20
     },
     {
       "name": "دشت افکن مهدی",
@@ -266,18 +221,12 @@
       "hq": 14,
       "fr": 5,
       "contracts": 19,
-      "newHQ": 0,
-      "newFr": 0,
+      "remaining": 26,
       "completing": 4,
-      "negotiating": 5,
-      "properties": [
-        "15",
-        "گلستان",
-        "شهرقدس",
-        "مصطفی خمینی",
-        "ولیعصر ساوه",
-        "صالحیه"
-      ]
+      "weeklyCommit": 3,
+      "monthlyCommit": 8,
+      "weeklyPlannedRemaining": 23,
+      "monthlyPlannedRemaining": 18
     },
     {
       "name": "وجدان رضا",
@@ -286,13 +235,12 @@
       "hq": 7,
       "fr": 5,
       "contracts": 12,
-      "newHQ": 0,
-      "newFr": 0,
+      "remaining": 17,
       "completing": 8,
-      "negotiating": 0,
-      "properties": [
-        "4"
-      ]
+      "weeklyCommit": 3,
+      "monthlyCommit": 9,
+      "weeklyPlannedRemaining": 14,
+      "monthlyPlannedRemaining": 8
     },
     {
       "name": "غرب گیلان",
@@ -301,13 +249,12 @@
       "hq": 6,
       "fr": 0,
       "contracts": 6,
-      "newHQ": 0,
-      "newFr": 0,
+      "remaining": 9,
       "completing": 0,
-      "negotiating": 0,
-      "properties": [
-        "8"
-      ]
+      "weeklyCommit": null,
+      "monthlyCommit": null,
+      "weeklyPlannedRemaining": null,
+      "monthlyPlannedRemaining": null
     },
     {
       "name": "پوررجبی امید",
@@ -316,16 +263,12 @@
       "hq": 13,
       "fr": 5,
       "contracts": 18,
-      "newHQ": 1,
-      "newFr": 0,
+      "remaining": 28,
       "completing": 1,
-      "negotiating": 3,
-      "properties": [
-        "9",
-        "دولت آباد",
-        "افسریه",
-        "قرچک"
-      ]
+      "weeklyCommit": 4,
+      "monthlyCommit": 9,
+      "weeklyPlannedRemaining": 24,
+      "monthlyPlannedRemaining": 19
     },
     {
       "name": "بختیاریان رضا",
@@ -334,19 +277,12 @@
       "hq": 4,
       "fr": 7,
       "contracts": 11,
-      "newHQ": 1,
-      "newFr": 1,
+      "remaining": 15,
       "completing": 6,
-      "negotiating": 6,
-      "properties": [
-        "5",
-        "بوستان",
-        "کانکس",
-        "گلستان",
-        "کیان آباد 1",
-        "کیان آباد 2",
-        "کیانشهر"
-      ]
+      "weeklyCommit": 3,
+      "monthlyCommit": 8,
+      "weeklyPlannedRemaining": 14,
+      "monthlyPlannedRemaining": 9
     },
     {
       "name": "محجل - مناف‌زاده",
@@ -355,13 +291,12 @@
       "hq": 6,
       "fr": 5,
       "contracts": 11,
-      "newHQ": 0,
-      "newFr": 1,
+      "remaining": 19,
       "completing": 4,
-      "negotiating": 0,
-      "properties": [
-        "7"
-      ]
+      "weeklyCommit": 2,
+      "monthlyCommit": 10,
+      "weeklyPlannedRemaining": 17,
+      "monthlyPlannedRemaining": 9
     },
     {
       "name": "صادقی سعید",
@@ -370,15 +305,12 @@
       "hq": 2,
       "fr": 8,
       "contracts": 10,
-      "newHQ": 0,
-      "newFr": 0,
+      "remaining": 22,
       "completing": 7,
-      "negotiating": 2,
-      "properties": [
-        "5",
-        "خوی 1",
-        "خوی 2"
-      ]
+      "weeklyCommit": 2,
+      "monthlyCommit": null,
+      "weeklyPlannedRemaining": 20,
+      "monthlyPlannedRemaining": null
     },
     {
       "name": "قدرتی میلاد",
@@ -387,16 +319,12 @@
       "hq": 4,
       "fr": 4,
       "contracts": 8,
-      "newHQ": 0,
-      "newFr": 0,
+      "remaining": 18,
       "completing": 5,
-      "negotiating": 3,
-      "properties": [
-        "4",
-        "فرمهین",
-        "خمین",
-        "نواب"
-      ]
+      "weeklyCommit": 3,
+      "monthlyCommit": 8,
+      "weeklyPlannedRemaining": 15,
+      "monthlyPlannedRemaining": 10
     },
     {
       "name": "اسگندری حجت",
@@ -405,16 +333,12 @@
       "hq": 8,
       "fr": 5,
       "contracts": 13,
-      "newHQ": 0,
-      "newFr": 1,
+      "remaining": 29,
       "completing": 4,
-      "negotiating": 3,
-      "properties": [
-        "6",
-        "بلوار کشاورز",
-        "شهدا",
-        "شهابی"
-      ]
+      "weeklyCommit": 3,
+      "monthlyCommit": 15,
+      "weeklyPlannedRemaining": 26,
+      "monthlyPlannedRemaining": 14
     },
     {
       "name": "پاشایی بهنام",
@@ -423,14 +347,13 @@
       "hq": 3,
       "fr": 1,
       "contracts": 4,
-      "newHQ": 0,
-      "newFr": 0,
+      "remaining": 11,
       "completing": 2,
-      "negotiating": 1,
-      "properties": [
-        "4",
-        "لنگرود"
-      ]
+      "weeklyCommit": 4,
+      "monthlyCommit": null,
+      "weeklyPlannedRemaining": 7,
+      "monthlyPlannedRemaining": null
     }
-  ]
+  ],
+  "changedAt": "2026-11-29T17:44:00+00:00"
 }
