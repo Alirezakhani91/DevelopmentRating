@@ -3,40 +3,35 @@
 
 /* Commitment storytelling — November redesign */
 .commitgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}
-.promise2{min-width:0;border:1px solid #355477;border-radius:16px;padding:17px 18px 13px;background:linear-gradient(125deg,#14273e,#0e1724 75%);display:flex;flex-direction:column;gap:12px}
+.promise2{min-width:0;border:1px solid #355477;border-radius:18px;padding:18px;background:linear-gradient(125deg,#14273e,#0e1724 75%);display:flex;flex-direction:column;gap:14px}
 .promise2.month{background:linear-gradient(125deg,#29251c,#111924 75%);border-color:#645339}
 .promise2-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.promise2-kicker{font-size:19px;font-weight:950;color:#a4d1ff}
+.promise2-kicker{font-size:22px;font-weight:950;color:#a4d1ff}
 .promise2.month .promise2-kicker{color:#ffde96}
-.promise2-state{padding:5px 10px;border-radius:30px;border:1px solid #3a5674;color:#bad0e8;font-size:12px;font-weight:900;white-space:nowrap}
+.promise2-state{padding:6px 12px;border-radius:30px;border:1px solid #3a5674;color:#bad0e8;font-size:13px;font-weight:900;white-space:nowrap}
 .promise2-state.positive{color:#67e7b0;border-color:#28624c;background:#113a2e}
 .promise2-state.negative{color:#ff9aaa;border-color:#84414d;background:#411a27}
-.promise2-hero{display:grid;grid-template-columns:minmax(100px,.7fr) 20px minmax(170px,1.5fr);gap:10px;align-items:center;min-height:95px}
-.promise2-biglabel{font-size:13px;font-weight:800;color:#a8bbd1}
-.promise2-number{font-size:47px;font-weight:950;line-height:1.25;color:#fff;font-variant-numeric:tabular-nums}
-.promise2-number small{font-size:14px;color:#b8c9da;font-weight:700}
-.promise2-arrow{font-size:22px;color:#7892ae}
-.promise2-result{border-right:3px solid #eab868;padding:7px 13px 7px 5px;min-width:0}
-.promise2-result.positive{border-color:#24d69d}.promise2-result.negative{border-color:#ff7185}.promise2-result.pending{border-color:#eab868}
-.promise2-result strong{display:block;font-size:23px;line-height:1.55;font-weight:950;color:#f7cd80;overflow-wrap:anywhere}
-.promise2-result.positive strong{color:#65eab4}.promise2-result.negative strong{color:#ff96a5}
-.promise2-result small{display:block;font-size:12px;line-height:1.75;color:#b4c3d7}
-.promise2-progress{height:7px;border-radius:100px;overflow:hidden;background:#27364a;margin-top:1px}
-.promise2-progress span{height:100%;display:block;background:linear-gradient(90deg,#57a9fc,#17d7a0);border-radius:100px;transition:width .2s}
-.promise2-progress-caption{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px;color:#acbed3}
-.promise2-progress-caption b{color:#e8f4ff;font-weight:850}
-.promise2-bottom{border-top:1px solid #334357;padding-top:12px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:9px}
-.promise2-bottom>div:not(.promise2-vs){display:flex;justify-content:space-between;align-items:center;gap:8px}
-.promise2-bottom span{font-size:12px;color:#a2b6ce}
-.promise2-bottom strong{font-size:26px;font-weight:950;color:#fff}
-.promise2-vs{font-size:11px;color:#8397ae}
-.promise2-duedate{font-size:12px;color:#8ca2bb;text-align:left}
+.promise2-metrics{display:grid;gap:12px}
+.promise2-metrics.week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.promise2-metrics.month-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.promise2-cardstat{border:1px solid #2d4663;border-radius:16px;background:rgba(8,20,34,.72);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;min-height:112px}
+.promise2-cardstat.accent{background:linear-gradient(180deg,rgba(10,27,44,.92),rgba(9,23,36,.92));border-color:#466486;box-shadow:0 0 0 1px rgba(255,255,255,.02) inset}
+.promise2-cardstat .label{font-size:14px;font-weight:800;color:#a8bbd1;line-height:1.6}
+.promise2-cardstat .value{font-size:64px;font-weight:950;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums;margin-top:10px}
+.promise2-cardstat .value small{font-size:15px;color:#b8c9da;font-weight:700}
+.promise2-cardstat.accent .value{font-size:72px;color:#f7cd80}
+.promise2.month .promise2-cardstat.accent .value{color:#ffd67a}
+.promise2-cardstat.positive .value{color:#64eab3}
+.promise2-cardstat.warning .value{color:#ffce6b}
+.promise2-cardstat.info .value{color:#8dc3ff}
+.promise2-summary{border-top:1px solid #334357;padding-top:12px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.promise2-summary .main{font-size:15px;color:#dfeafb;font-weight:800}
+.promise2-summary .sub{font-size:13px;color:#9fb2c7}
 .promise2-missing{min-height:97px;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .promise2-missing b{font-size:22px;color:#d6e1f0}.promise2-missing span,.promise2-hint{font-size:13px;color:#9aafc7;margin:0}
-.gilan-focus{margin-top:14px}.gilan-focus .subr{padding:14px 16px}.gilan-focus .subr strong{font-size:19px}.gilan-focus .subr strong span{font-size:14px;color:#a7bacf;font-weight:600}.gilan-focus .subr p{font-size:15px}.gilan-dues{display:flex;gap:8px;flex-wrap:wrap}.gilan-dues span{background:#172b3c;border:1px solid #375370;border-radius:9px;padding:7px 10px;font-size:13px;color:#e2eefb}
-@media(max-width:1300px){.commitgrid{grid-template-columns:1fr 1fr}.promise2{padding:13px}.promise2-hero{grid-template-columns:1fr 15px 1.7fr}.promise2-result strong{font-size:20px}.promise2-bottom{grid-template-columns:1fr}.promise2-vs{display:none}}
-@media(max-width:920px){.commitgrid{grid-template-columns:1fr}.promise2-bottom{grid-template-columns:1fr auto 1fr}.promise2-vs{display:block}}
-@media(max-width:620px){.promise2{padding:14px}.promise2-hero{grid-template-columns:minmax(85px,.7fr) 10px 1.5fr}.promise2-number{font-size:36px}.promise2-result strong{font-size:19px}.promise2-bottom{grid-template-columns:1fr}.promise2-vs{display:none}}
+@media(max-width:1300px){.commitgrid{grid-template-columns:1fr 1fr}.promise2-metrics.month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.promise2-cardstat .value{font-size:58px}.promise2-cardstat.accent .value{font-size:64px}}
+@media(max-width:920px){.commitgrid{grid-template-columns:1fr}.promise2-metrics.month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.promise2{padding:14px}.promise2-kicker{font-size:19px}.promise2-metrics.week-grid,.promise2-metrics.month-grid{grid-template-columns:1fr 1fr}.promise2-cardstat{min-height:94px;padding:12px}.promise2-cardstat .label{font-size:13px}.promise2-cardstat .value{font-size:46px}.promise2-cardstat.accent .value{font-size:52px}.promise2-summary{align-items:flex-start}}
 </style></head><body><main class="app">
 <header class="header"><div class="brand"><span class="logo">🏁</span><div><strong>Daily Market — Commitment Championship</strong><div class="small">پایش عملکرد توسعه و پاسخ‌گویی به تعهدات مناطق</div></div></div><div class="actions"><span class="state" id="status">در حال دریافت...</span><span class="pill" id="updated">—</span><button class="btn green" id="refreshBtn" onclick="refresh(true)">↻ بروزرسانی فوری</button><button class="btn" onclick="openWorkflow()">اجرای آپدیت GitHub</button></div></header>
 <div class="intro"><div class="eyebrow">EXECUTIVE PERFORMANCE & COMMITMENT CENTER</div><h1>قهرمانی توسعه مناطق | عملکرد و تعهد</h1><p>تحقق واقعی هدف سالانه در کنار فاصله هر منطقه تا تعهد اعلام‌شده در جلسات پیگیری</p></div>
@@ -71,22 +66,33 @@ function promiseHTML(d,p){
     return `<section class="promise2 ${tone}"><div class="promise2-head"><span class="promise2-kicker">${title}</span><span class="promise2-state neutral">تعهدهای مستقل</span></div><div class="promise2-missing"><b>${fmt(assigned)} از ${fmt(d.subregions.length)}</b><span>منطقه دارای تعهد ثبت‌شده</span></div><p class="promise2-hint">ارزیابی هر منطقه در بخش جزئیات گیلان نمایش داده می‌شود.</p></section>`;
   }
   if(!e.assigned)return `<section class="promise2 ${tone} no-promise"><div class="promise2-head"><span class="promise2-kicker">${title}</span><span class="promise2-state neutral">بدون تعهد</span></div><div class="promise2-missing"><b>تعهد اخذ نشده</b><span>در جلسه بعد، برای این بازه عدد مشخص دریافت شود</span></div></section>`;
-  const gap=Math.max(0,e.delta),ahead=Math.max(0,-e.delta);
-  const done=Math.max(0,e.progress);
-  const ratio=e.c>0?Math.max(0,Math.min(100,done/e.c*100)):e.delta<=0?100:0;
+  const gap=Math.max(0,e.delta),ahead=Math.max(0,-e.delta),done=Math.max(0,e.progress);
   const reached=e.delta<=0;
-  let headline, explanation, color;
-  if(reached){headline=ahead>0?`${fmt(ahead)} قرارداد فراتر از قول`:'قول مدیر محقق شده';explanation=ahead>0?'عملکرد از میزان تعهد عبور کرده':'میزان قرارداد وعده‌داده‌شده تأمین شده';color='positive';}
-  else if(e.expired){headline=`${fmt(gap)} قرارداد عقب از قول`;explanation='سررسید گذشته و تعهد هنوز کامل نشده';color='negative';}
-  else{headline=`${fmt(gap)} قرارداد تا تحقق قول`;explanation=e.due?'هنوز فرصت تا سررسید باقی است':'سررسید ثبت نشده؛ این عدد فعلاً فاصله است، نه بدقولی';color='pending';}
-  const dueLabel=e.due?`سررسید: ${safe(e.due)}`:'موعد در تنظیمات ثبت نشده';
+  const statusClass=reached?'positive':e.expired?'negative':'neutral';
+  const statusText=reached?'محقق‌شده':e.expired?'موعد گذشته':'در حال پیگیری';
+  const weeklyMain=reached?(ahead>0?`${fmt(ahead)} قرارداد فراتر از تعهد`:'تعهد هفتگی محقق شده'):(`${fmt(gap)} قرارداد تا تحقق تعهد`);
+  const weeklySub=e.expired?'سررسید گذشته و تعهد هنوز کامل نشده':(e.due?`تا سررسید هنوز ${fmt(gap)} قرارداد فاصله وجود دارد`:'موعد در تنظیمات ثبت نشده');
+  const monthMain=reached?(ahead>0?`${fmt(ahead)} قرارداد جلوتر از تعهد ماهانه`:'تعهد ماهانه محقق شده'):(`${fmt(gap)} قرارداد تا تحقق تعهد ماهانه`);
+  const monthSub=e.expired?'سررسید گذشته و هنوز فاصله باقی مانده':(e.due?`مانده واقعی با برنامه مقایسه می‌شود`:'موعد در تنظیمات ثبت نشده');
+  if(month){
+    return `<section class="promise2 ${tone}">
+      <div class="promise2-head"><span class="promise2-kicker">${title}</span><span class="promise2-state ${statusClass}">${statusText}</span></div>
+      <div class="promise2-metrics month-grid">
+        <div class="promise2-cardstat info"><div class="label">تعهد مدیر</div><div class="value">${fmt(e.c)}</div></div>
+        <div class="promise2-cardstat positive"><div class="label">قرارداد آورده‌شده</div><div class="value">${fmt(done)}</div></div>
+        <div class="promise2-cardstat warning"><div class="label">مانده با کسر تعهد</div><div class="value">${fmt(e.plan)}</div></div>
+        <div class="promise2-cardstat accent"><div class="label">مانده واقعی</div><div class="value">${fmt(d.remaining)}</div></div>
+      </div>
+      <div class="promise2-summary"><div class="main">${monthMain}</div><div class="sub">${monthSub}</div></div>
+    </section>`;
+  }
   return `<section class="promise2 ${tone}">
-    <div class="promise2-head"><span class="promise2-kicker">${title}</span><span class="promise2-state ${reached?'positive':e.expired?'negative':'neutral'}">${reached?'محقق‌شده':e.expired?'موعد گذشته':'در حال پیگیری'}</span></div>
-    <div class="promise2-hero"><div><div class="promise2-biglabel">قول مدیر</div><div class="promise2-number">${fmt(e.c)} <small>قرارداد</small></div></div><div class="promise2-arrow">←</div><div class="promise2-result ${color}"><div class="promise2-biglabel">وضعیت فعلی</div><strong>${headline}</strong><small>${explanation}</small></div></div>
-    <div class="promise2-progress"><span style="width:${ratio}%"></span></div>
-    <div class="promise2-progress-caption"><b>${fmt(done)} قرارداد انجام‌شده از زمان مبنا</b><span>${e.c===0?'تعهد صفر':`${pct(e.ratio)} از تعهد`}</span></div>
-    <div class="promise2-bottom"><div><span>مانده مورد انتظار</span><strong>${fmt(e.plan)}</strong></div><div class="promise2-vs">در مقابل</div><div><span>مانده واقعی اکنون</span><strong>${fmt(d.remaining)}</strong></div></div>
-    <div class="promise2-duedate">${dueLabel}</div>
+    <div class="promise2-head"><span class="promise2-kicker">${title}</span><span class="promise2-state ${statusClass}">${statusText}</span></div>
+    <div class="promise2-metrics week-grid">
+      <div class="promise2-cardstat info"><div class="label">تعهد مدیر</div><div class="value">${fmt(e.c)}</div></div>
+      <div class="promise2-cardstat accent"><div class="label">قرارداد آورده‌شده</div><div class="value">${fmt(done)}</div></div>
+    </div>
+    <div class="promise2-summary"><div class="main">${weeklyMain}</div><div class="sub">${weeklySub}</div></div>
   </section>`;
 }
 function gilanSub(d){return `<div class="subregions gilan-focus">${d.subregions.map((x,i)=>{
