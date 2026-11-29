@@ -1,0 +1,6 @@
+{
+  "meetingDate": "",
+  "weeklyDueDate": "",
+  "monthlyDueDate": "",
+  "notes": "Dates must be ISO yyyy-mm-dd and apply only when commitments in the source sheet belong to the same meeting. Leave blank to show progress without assigning overdue status."
+}
