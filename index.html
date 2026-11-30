@@ -118,7 +118,45 @@ function mergeGilan(data){
   }
   return [...data.filter(x=>x!==west&&x!==east),grouped];
 }
-function evaluation(d,p){const c=d[p+'Commit'],plan=d[p+'PlannedRemaining'];if(c===null||plan===null)return {assigned:false};const baseline=c+plan,progress=baseline-d.remaining,delta=d.remaining-plan,ratio=c>0?progress/c*100:null;const due=CONFIG[p+'DueDate'];const expired=due&&/^\d{4}-\d{2}-\d{2}$/.test(due)&&new Date(due+'T23:59:59+03:30').getTime()<Date.now();return {assigned:true,c,plan,baseline,progress,delta,ratio,due,expired,met:delta<=0}}
+// یک مبنای واحد برای عملکرد واقعی، مستقل از نوع تعهد.
+// مبنا = تعهد ثبت شده + مانده هدف وعده داده شده در همان جلسه.
+function commitmentBaseline(d){
+  if(d.subregions){
+    let available=false, conflict=false;
+    const baseline=d.subregions.reduce((sum,item)=>{
+      const b=commitmentBaseline(item);
+      if(b.available)available=true;
+      if(b.conflict)conflict=true;
+      // اگر برای یک زیرمنطقه هیچ تعهدی ثبت نشده، مبنای آن قابل استنتاج نیست؛
+      // در تجمیع گیلان، مانده فعلی آن را بدون ایجاد پیشرفت فرضی لحاظ می‌کنیم.
+      return sum+(b.available?b.value:item.remaining);
+    },0);
+    return {available, value:baseline, conflict};
+  }
+  const weekly=d.weeklyCommit!==null&&d.weeklyPlannedRemaining!==null
+    ?d.weeklyCommit+d.weeklyPlannedRemaining:null;
+  const monthly=d.monthlyCommit!==null&&d.monthlyPlannedRemaining!==null
+    ?d.monthlyCommit+d.monthlyPlannedRemaining:null;
+  if(weekly===null&&monthly===null)return {available:false,value:null,conflict:false};
+  // در صورت مغایرت مبناها، از مبنای هفتگی به طور ثابت استفاده می‌کنیم
+  // و در داشبورد هشدار صریح می‌دهیم تا داده مبنا اصلاح شود.
+  return {available:true,value:weekly!==null?weekly:monthly,
+    conflict:weekly!==null&&monthly!==null&&weekly!==monthly};
+}
+function realizedSinceMeeting(d){
+  const b=commitmentBaseline(d);
+  return b.available?Math.max(0,b.value-d.remaining):null;
+}
+function evaluation(d,p){
+  const c=d[p+'Commit'],plan=d[p+'PlannedRemaining'];
+  if(c===null||plan===null)return {assigned:false};
+  const baseline=commitmentBaseline(d);
+  const progress=realizedSinceMeeting(d);
+  const delta=d.remaining-plan,ratio=c>0?progress/c*100:null;
+  const due=CONFIG[p+'DueDate'];
+  const expired=due&&/^\d{4}-\d{2}-\d{2}$/.test(due)&&new Date(due+'T23:59:59+03:30').getTime()<Date.now();
+  return {assigned:true,c,plan,baseline:baseline.value,progress,delta,ratio,due,expired,met:delta<=0,baselineConflict:baseline.conflict};
+}
 function promiseHTML(d,p){
   const e=evaluation(d,p),month=p==='monthly';
   const title=month?'تا پایان ماه':'تا پایان هفته';
@@ -160,12 +198,12 @@ function commitmentsHTML(d){
   return parts.length?`<div class="commitgrid${parts.length===1?' single':''}">${parts.join('')}</div>`:'';
 }
 function executiveCommitmentCard(g,p){
-  const weekly=p==='weekly', commitment=weekly?g.weeklyCommit:g.monthlyCommit, done=weekly?g.weeklyDone:g.monthlyDone, assigned=weekly?g.weeklyAssigned:g.monthlyAssigned;
+  const weekly=p==='weekly', commitment=weekly?g.weeklyCommit:g.monthlyCommit, done=g.done, assigned=weekly?g.weeklyAssigned:g.monthlyAssigned;
   if(!assigned)return '';
   const rate=commitment>0?Math.min(100,Math.max(0,100*done/commitment)):100;
   return `<section class="promise2 ${weekly?'week':'month'}"><div class="promise2-head"><span class="promise2-kicker">تعهد ${weekly?'هفتگی':'ماهانه'}</span><span class="promise2-state">${fmt(assigned)} منطقه دارای تعهد</span></div>
-  <div class="exec-focus-metrics"><div class="exec-focus-metric"><label>تعهد تجمیعی مدیران مناطق</label><strong>${fmt(commitment)}</strong></div><div class="exec-focus-metric done"><label>قرارداد انجام‌شده</label><strong>${fmt(done)}</strong></div></div>
-  <div class="exec-focus-meta">تحقق تعهد: ${pct(rate)}</div><div class="exec-focus-progress"><i style="width:${rate}%"></i></div>
+  <div class="exec-focus-metrics"><div class="exec-focus-metric"><label>تعهد تجمیعی مدیران مناطق</label><strong>${fmt(commitment)}</strong></div><div class="exec-focus-metric done"><label>قرارداد آورده‌شده از جلسه مبنا</label><strong>${fmt(done)}</strong></div></div>
+  <div class="exec-focus-meta">نسبت عملکرد یکپارچه از جلسه مبنا به تعهد: ${pct(rate)}</div><div class="exec-focus-progress"><i style="width:${rate}%"></i></div>
   <div class="exec-focus-bottom"><span>مانده تا تحقق تعهد</span><strong>${fmt(Math.max(0,commitment-done))} قرارداد</strong></div></section>`;
 }
 function render(){
@@ -193,17 +231,19 @@ function render(){
   const baseForExec = executive ? ALL.filter(d=>d.exec===executive) : ALL.filter(d=>(!search||(d.name+' '+d.exec).toLowerCase().includes(search)));
   const execMap=new Map();
   baseForExec.forEach(d=>{
-    let g=execMap.get(d.exec)||{name:d.exec,target:0,contracts:0,remaining:0,regions:0,completing:0,weeklyCommit:0,weeklyDone:0,weeklyAssigned:0,monthlyCommit:0,monthlyDone:0,monthlyAssigned:0};
+    let g=execMap.get(d.exec)||{name:d.exec,target:0,contracts:0,remaining:0,regions:0,completing:0,weeklyCommit:0,weeklyAssigned:0,monthlyCommit:0,monthlyAssigned:0,done:0,trackedRegions:0};
     ['target','contracts','remaining','completing'].forEach(k=>g[k]+=d[k]||0);
     g.regions++;
-    const ew=evaluation(d,'weekly');
-    if(ew.assigned){g.weeklyAssigned++;g.weeklyCommit+=ew.c;g.weeklyDone+=Math.max(0,Math.min(ew.progress,ew.c));}
-    const em=evaluation(d,'monthly');
-    if(em.assigned){g.monthlyAssigned++;g.monthlyCommit+=em.c;g.monthlyDone+=Math.max(0,Math.min(em.progress,em.c));}
+    const ew=evaluation(d,'weekly'), em=evaluation(d,'monthly');
+    if(ew.assigned){g.weeklyAssigned++;g.weeklyCommit+=ew.c;}
+    if(em.assigned){g.monthlyAssigned++;g.monthlyCommit+=em.c;}
+    // برای هر منطقه فقط یک‌بار عملکرد را حساب می‌کنیم؛ حتی اگر هر دو تعهد را داشته باشد.
+    const actual=realizedSinceMeeting(d);
+    if(actual!==null){g.done+=actual;g.trackedRegions++;}
     execMap.set(d.exec,g)
   });
   let executives=[...execMap.values()].sort((a,b)=>b.contracts/b.target-a.contracts/a.target);
-  const execCard=(g,i,selected)=>`<div class="exec"><div class="exechead"><span class="pill">${selected?'مدیر منتخب':'رتبه '+fmt(i+1)}</span><span class="small">${fmt(g.regions)} منطقه</span></div><h3>${safe(g.name)}</h3><div class="exval">${pct(g.contracts/g.target*100)}</div><div class="progress"><div style="width:${Math.min(100,g.contracts/g.target*100)}%"></div></div><div class="small">${fmt(g.contracts)} قرارداد از ${fmt(g.target)} هدف</div><div class="execbottom"><span>مانده <b>${fmt(g.remaining)}</b></span><span>در تکمیل <b>${fmt(g.completing)}</b></span></div>${selected?'':`<div class="execcommit"><div class="row"><span class="lbl">تعهد هفتگی</span><span class="nums"><b>${fmt(g.weeklyCommit)}</b><span class="sep">|</span> انجام‌شده <b class="done">${fmt(g.weeklyDone)}</b></span></div><div class="row"><span class="lbl">تعهد ماهانه</span><span class="nums"><b>${fmt(g.monthlyCommit)}</b><span class="sep">|</span> انجام‌شده <b class="done">${fmt(g.monthlyDone)}</b></span></div></div>`}</div>`;
+  const execCard=(g,i,selected)=>`<div class="exec"><div class="exechead"><span class="pill">${selected?'مدیر منتخب':'رتبه '+fmt(i+1)}</span><span class="small">${fmt(g.regions)} منطقه</span></div><h3>${safe(g.name)}</h3><div class="exval">${pct(g.contracts/g.target*100)}</div><div class="progress"><div style="width:${Math.min(100,g.contracts/g.target*100)}%"></div></div><div class="small">${fmt(g.contracts)} قرارداد از ${fmt(g.target)} هدف</div><div class="execbottom"><span>مانده <b>${fmt(g.remaining)}</b></span><span>در تکمیل <b>${fmt(g.completing)}</b></span></div>${selected?'':`<div class="execcommit"><div class="row"><span class="lbl">تعهد هفتگی</span><span class="nums"><b>${fmt(g.weeklyCommit)}</b><span class="sep">|</span> انجام‌شده <b class="done">${fmt(g.done)}</b></span></div><div class="row"><span class="lbl">تعهد ماهانه</span><span class="nums"><b>${fmt(g.monthlyCommit)}</b><span class="sep">|</span> انجام‌شده <b class="done">${fmt(g.done)}</b></span></div></div>`}</div>`;
   $('execs').classList.toggle('filtered',Boolean(executive));
   if(executive && executives.length){
     const g=executives[0], cards=[executiveCommitmentCard(g,'weekly'),executiveCommitmentCard(g,'monthly')].filter(Boolean);
@@ -215,7 +255,7 @@ function render(){
   $('regions').innerHTML=shown.map((d,i)=>{let p=d.contracts/d.target*100,accent=p>=60?'#16d5a0':p>=45?'#5c9cff':p>=35?'#ffc766':'#ff7388';return `<article class="region" style="--accent:${accent}"><div class="regionhead"><div class="rank">${fmt(i+1)}</div><div class="identity"><h3>${safe(d.name)}</h3><p>مدیر اجرایی: ${safe(d.exec)}</p></div><div class="mini ach"><label>پیشرفت سالانه</label><strong>${pct(p)}</strong><small>${fmt(d.contracts)} از هدف ${fmt(d.target)}</small></div><div class="mini"><label>قرارداد نهایی‌شده</label><strong>${fmt(d.contracts)}</strong><small>ستادی ${fmt(d.hq)} · فرانچایز ${fmt(d.fr)}</small></div><div class="mini"><label>مانده هدف قراردادی سال</label><strong>${fmt(d.remaining)}</strong><small>قرارداد باقی‌مانده</small></div><div class="mini"><label>فرانچایز در حال تکمیل مدارک</label><strong>${fmt(d.completing)}</strong><small>خارج از تحقق قطعی</small></div></div>${commitmentsHTML(d)}</article>`}).join('')||'<p class="small">موردی با این فیلتر پیدا نشد.</p>';
 
   let warns=[];
-  ALL.forEach(d=>{let w=evaluation(d,'weekly'),m=evaluation(d,'monthly');if(w.assigned&&m.assigned&&w.baseline!==m.baseline)warns.push(safe(d.name)+': مانده مبنای هفته/ماه یکسان نیست');if(w.assigned&&w.progress<0)warns.push(safe(d.name)+': مانده واقعی از مبنای تعهد هفتگی بیشتر شده است')});
+  ALL.forEach(d=>{let w=evaluation(d,'weekly'),m=evaluation(d,'monthly');if(commitmentBaseline(d).conflict)warns.push(safe(d.name)+': مبنای تعهد هفتگی و ماهانه یکسان نیست؛ عملکرد از مبنای هفتگی محاسبه شده است');if(commitmentBaseline(d).available&&commitmentBaseline(d).value<d.remaining)warns.push(safe(d.name)+': مانده واقعی از مانده مبنای جلسه بیشتر شده است؛ تغییر هدف یا داده‌ها را بررسی کنید')});
   $('dataWarnings').textContent=warns.length?'هشدار کنترل کیفیت: '+warns.join(' | '):''
 }
 function populate(){let cur=$('ex').value;let values=[...new Set(ALL.map(x=>x.exec))].sort((a,b)=>a.localeCompare(b,'fa'));$('ex').innerHTML='<option value="">همه مدیران اجرایی</option>'+values.map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join('');if(values.includes(cur))$('ex').value=cur}
