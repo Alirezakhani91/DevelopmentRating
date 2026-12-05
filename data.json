@@ -1,8 +1,8 @@
 {
   "success": true,
   "source": "Google Sheets published CSV",
-  "updatedAt": "2026-12-04T23:52:07+00:00",
-  "signature": "894b786db6ddb1a42adb1eb3095958e5a807b9d4620a68b323e8eed5e8f2c835",
+  "updatedAt": "2026-12-05T07:33:54+00:00",
+  "signature": "f10c007ecaf05a6eb7cb9c2c570ae4033d6fb52e68174b95cb4aec03d7dbc091",
   "data": [
     {
       "name": "اتحاد مصطفی",
@@ -204,10 +204,10 @@
       "name": "سلمان زاده کیوان",
       "exec": "نوری فرید",
       "target": 52,
-      "hq": 17,
+      "hq": 19,
       "fr": 6,
-      "contracts": 23,
-      "remaining": 29,
+      "contracts": 25,
+      "remaining": 27,
       "completing": 3,
       "weeklyCommit": 3,
       "monthlyCommit": 9,
@@ -218,10 +218,10 @@
       "name": "دشت افکن مهدی",
       "exec": "نوری فرید",
       "target": 45,
-      "hq": 14,
+      "hq": 15,
       "fr": 5,
-      "contracts": 19,
-      "remaining": 26,
+      "contracts": 20,
+      "remaining": 25,
       "completing": 4,
       "weeklyCommit": 3,
       "monthlyCommit": 8,
@@ -355,5 +355,5 @@
       "monthlyPlannedRemaining": null
     }
   ],
-  "changedAt": "2026-12-03T11:26:35+00:00"
+  "changedAt": "2026-12-05T07:33:54+00:00"
 }
