@@ -38,8 +38,12 @@ def transform(csvtext):
      'weeklyPlannedRemaining':optional(r[13]),'monthlyPlannedRemaining':optional(r[14])}
   if d['contracts']!=d['hq']+d['fr']:raise ValueError(f'Row {line}: contract sum mismatch')
   if d['remaining']!=d['target']-d['contracts']:raise ValueError(f'Row {line}: remaining mismatch')
+  # A new commitment may be entered before its planned remaining value.
+  # Keep both fields as they are; the dashboard shows the commitment immediately
+  # and marks the progress unknown until a common meeting baseline is available.
   for p in ('weekly','monthly'):
-   if (d[p+'Commit'] is None) != (d[p+'PlannedRemaining'] is None):raise ValueError(f'Row {line}: {p} commitment is partly missing')
+   if d[p+'Commit'] is not None and d[p+'PlannedRemaining'] is None:
+    print(f'NOTICE row {line}: {p} commitment exists; planned remainder not yet supplied')
   result.append(d)
  if not 20<=len(result)<=40:raise ValueError(f'Unexpected number of regions: {len(result)}')
  if sum(x['contracts'] for x in result)<50:raise ValueError('Suspicious contract totals')
