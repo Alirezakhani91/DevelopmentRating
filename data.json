@@ -1,8 +1,8 @@
 {
   "success": true,
   "source": "Google Sheets published CSV",
-  "updatedAt": "2026-12-06T23:16:58+00:00",
-  "signature": "3c664ac687f3ec03d3a5dedfb26da7e8356b780c858c100820d6b694031cdd5a",
+  "updatedAt": "2026-12-07T07:56:11+00:00",
+  "signature": "924beb1656b2bf3b35d036bef1ab9adbc0aa4a435d666210940357290ec254e4",
   "data": [
     {
       "name": "اتحاد مصطفی",
@@ -26,7 +26,7 @@
       "fr": 3,
       "contracts": 19,
       "remaining": 8,
-      "completing": 2,
+      "completing": 1,
       "weeklyCommit": 3,
       "monthlyCommit": 10,
       "weeklyPlannedRemaining": 7,
@@ -355,5 +355,5 @@
       "monthlyPlannedRemaining": null
     }
   ],
-  "changedAt": "2026-12-06T17:01:46+00:00"
+  "changedAt": "2026-12-07T07:56:11+00:00"
 }
