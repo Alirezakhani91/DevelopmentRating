@@ -105,7 +105,7 @@ box-shadow:0 22px 44px rgba(14,9,2,.36),inset 0 1px 0 rgba(255,244,212,.06),inse
 .contract-modal{position:fixed;inset:0;z-index:90;background:rgba(2,7,15,.8);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:15px}.contract-modal[hidden]{display:none}.contract-dialog{width:min(900px,100%);max-height:min(760px,92vh);overflow:auto;background:linear-gradient(145deg,#17263a,#0b131e);border:1px solid #456080;border-radius:22px;padding:20px;box-shadow:0 30px 90px #000b}.contract-dialog-head{display:flex;align-items:start;justify-content:space-between;gap:14px}.contract-dialog-head h2{margin:0 0 4px;font-size:23px}.contract-dialog-head p{margin:0;color:#9eb4cc;font-size:13px}.contract-close{background:#29394d;border:1px solid #45617c;color:#fff;border-radius:9px;padding:4px 12px;font-size:24px;cursor:pointer}.contract-list{display:grid;gap:9px;margin-top:18px}.contract-line{display:grid;grid-template-columns:52px minmax(0,1.3fr) minmax(125px,1fr) 100px;align-items:center;gap:9px;padding:12px;background:#0e1b2b;border:1px solid #304963;border-radius:13px}.contract-line strong{color:#f4f8ff}.contract-line span{color:#acbfd4;font-size:13px}.contract-count-note{margin-top:13px;color:#a4b9ce;font-size:13px}.contract-badge{border-radius:20px;border:1px solid #2d705a;color:#71e6b5;padding:3px 8px;display:inline-block}
 @media(max-width:680px){.contract-line{grid-template-columns:35px 1fr}.contract-line .contract-date{grid-column:2}.contract-dialog{padding:14px}.contract-dialog-head h2{font-size:19px}}
 .contract-month-label{font-size:13px;font-weight:800;color:#b8cce1;display:flex;align-items:center;gap:8px}.contract-month-label .control{min-width:132px;padding:8px}.contract-feed-status.stale{color:#ffd27c;border-color:#946a2b}.promise2-cardstat .value{cursor:default}.contract-link{cursor:pointer}.contract-count-note{white-space:normal}.contract-month-total{margin:8px 0 4px;color:#99dbc7;font-weight:850;font-size:13px}.contract-month-total strong{font-size:24px;color:#52e6ad;padding:0 6px}</style></head><body><main class="app">
-<header class="header"><div class="brand"><span class="logo">🏁</span><div><strong>Daily Market — Commitment Championship</strong><div class="small">پایش عملکرد توسعه و پاسخ‌گویی به تعهدات مناطق</div></div></div><div class="actions"><span class="state" id="status">در حال دریافت...</span><span class="pill" id="updated">—</span><button class="btn green" id="refreshBtn" onclick="refreshWithWorkflow()">↻ بروزرسانی و اجرای Workflow</button><button class="btn" onclick="openWorkflow()">اجرای دستی GitHub</button></div></header>
+<header class="header"><div class="brand"><span class="logo">🏁</span><div><strong>Daily Market — Commitment Championship</strong><div class="small">پایش عملکرد توسعه و پاسخ‌گویی به تعهدات مناطق</div></div></div><div class="actions"><span class="state" id="status">در حال دریافت...</span><span class="pill" id="updated">—</span><button class="btn green" id="refreshBtn" onclick="refresh(true);loadContracts(true)">↻ بروزرسانی فوری</button><button class="btn" onclick="openWorkflow()">اجرای آپدیت GitHub</button></div></header>
 <div class="intro"><div class="eyebrow">EXECUTIVE PERFORMANCE & COMMITMENT CENTER</div><h1>قهرمانی توسعه مناطق | عملکرد و تعهد</h1><p>تحقق واقعی هدف سالانه در کنار فاصله هر منطقه تا تعهد اعلام‌شده در جلسات پیگیری</p></div>
 <div class="baselinebar"><label for="baselineSelect">مبنای محاسبه کارت‌های مناطق (اختیاری)</label><select class="control" id="baselineSelect" onchange="chooseBaseline(this.value)"><option value="">اختیاری: انتخاب نسخه تاریخی برای مبنای مناطق</option></select><span class="baselineinfo warn" id="baselineInfo">در حال دریافت تاریخچه برای انتخاب تاریخ جلسه...</span></div>
 <section class="kpis" id="kpis"></section>
@@ -114,16 +114,11 @@ box-shadow:0 22px 44px rgba(14,9,2,.36),inset 0 1px 0 rgba(255,244,212,.06),inse
 <div class="contract-modal" id="contractModal" hidden onclick="if(event.target===this)closeContracts()"><div class="contract-dialog" role="dialog" aria-modal="true" aria-labelledby="contractTitle"><div class="contract-dialog-head"><div><h2 id="contractTitle">جزئیات قراردادها</h2><p id="contractSubTitle"></p></div><button class="contract-close" type="button" onclick="closeContracts()" aria-label="بستن">×</button></div><div class="contract-list" id="contractList"></div><p class="contract-count-note" id="contractNote"></p></div></div>
 <section class="panel"><div class="panel-head"><div><h2>EXECUTIVE COMMAND ARENA | مدیران اجرایی</h2><p>تحقق وزنی هدف سالانه در مناطق تحت مدیریت هر مدیر اجرایی</p></div><span class="pill">۵ مدیر اجرایی، یک ردیف</span></div><div class="execscroll"><div id="execs" class="execgrid"></div></div></section>
 <section class="panel"><div class="panel-head"><div><h2>REGIONAL COMMITMENT STANDINGS | مناطق</h2><p>قرارداد قطعی، هدف، فرانچایزهای در تکمیل و سنجش فاصله واقعی تا تعهد</p></div><span class="pill" id="regionCount">—</span></div><div id="regions" class="regions"></div></section>
-<section class="historypanel"><h2>تاریخچه پایش داده‌ها</h2><p id="historyInfo">در حال خواندن تاریخچه...</p><div class="warnings" id="dataWarnings"></div><details><summary>راهنمای به‌روزرسانی و تفسیر تعهدات</summary><p style="margin-top:8px">قرارداد آورده‌شده از تعداد نام‌های یکتای قرارداد در شیت دوم برای ماه انتخاب‌شده محاسبه می‌شود؛ جمع مدیر اجرایی برابر مجموع همه مدیران مناطق زیرمجموعه است، حتی بدون تعهد ماه. مبنای تاریخی و ستون O در این محاسبه استفاده نمی‌شوند. اگر شیت دوم عمومی یا منتشر نشده باشد، اطلاعات فایل contracts.json پس از آخرین همگام‌سازی موفق GitHub نمایش داده می‌شود و وضعیت کهنگی مشخص خواهد شد. دکمه «بروزرسانی و اجرای Workflow» در صورت تنظیم سرویس امن، Workflow گیت‌هاب را درخواست می‌کند و سپس وضعیت فایل‌های داده را بررسی می‌کند؛ در غیر این صورت فقط اطلاعات منتشرشده را مستقیماً تازه می‌خواند. اگر مرورگر دریافت مستقیم را محدود کند، آخرین data.json مخزن بارگذاری می‌شود؛ در این حالت زمان آخرین همگام‌سازی به‌صورت واضح نمایش داده می‌شود. دکمه «اجرای آپدیت GitHub» صفحه اجرای دستی Workflow را باز می‌کند؛ این عمل نیازمند ورود مالک به GitHub و کلیک Run workflow است. اجرای زمان‌بندی‌شده حدود هر یک ساعت انجام می‌شود، ولی GitHub ممکن است تأخیر داشته باشد. وضعیت انجام‌نشدن تعهد ماه در موعد، تنها در صورت تنظیم تاریخ سررسید نشان داده می‌شود. تعهد اخذنشده با صفر متفاوت است.</p></details></section>
+<section class="historypanel"><h2>تاریخچه پایش داده‌ها</h2><p id="historyInfo">در حال خواندن تاریخچه...</p><div class="warnings" id="dataWarnings"></div><details><summary>راهنمای به‌روزرسانی و تفسیر تعهدات</summary><p style="margin-top:8px">قرارداد آورده‌شده از تعداد نام‌های یکتای قرارداد در شیت دوم برای ماه انتخاب‌شده محاسبه می‌شود؛ جمع مدیر اجرایی برابر مجموع همه مدیران مناطق زیرمجموعه است، حتی بدون تعهد ماه. مبنای تاریخی و ستون O در این محاسبه استفاده نمی‌شوند. اگر شیت دوم عمومی یا منتشر نشده باشد، اطلاعات فایل contracts.json پس از آخرین همگام‌سازی موفق GitHub نمایش داده می‌شود و وضعیت کهنگی مشخص خواهد شد. دکمه «بروزرسانی فوری» ابتدا CSV منتشرشده گوگل را مستقیماً می‌خواند. اگر مرورگر دریافت مستقیم را محدود کند، آخرین data.json مخزن بارگذاری می‌شود؛ در این حالت زمان آخرین همگام‌سازی به‌صورت واضح نمایش داده می‌شود. دکمه «اجرای آپدیت GitHub» صفحه اجرای دستی Workflow را باز می‌کند؛ این عمل نیازمند ورود مالک به GitHub و کلیک Run workflow است. اجرای زمان‌بندی‌شده حدود هر یک ساعت انجام می‌شود، ولی GitHub ممکن است تأخیر داشته باشد. وضعیت انجام‌نشدن تعهد ماه در موعد، تنها در صورت تنظیم تاریخ سررسید نشان داده می‌شود. تعهد اخذنشده با صفر متفاوت است.</p></details></section>
 </main><script>
 'use strict';
 const PUBLISHED_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQb-14w0moHzpHPQfsrZ8doUrIfJMmw2019w6YSLvGOaJjQYxxHW7xG5U-HMQHEu6J-elWNNoVu14Fp/pub?gid=980860521&single=true&output=csv';
 const WORKFLOW_URL='https://github.com/Alirezakhani91/DevelopmentRating/actions/workflows/update.yml';
-// Paste the deployed Cloudflare Worker URL here (ending with /dispatch). Never put a GitHub token in HTML.
-const DISPATCH_ENDPOINT='';
-let REFRESH_ADMIN_KEY='';
-let DISPATCH_BUSY=false;
-
 const HEADERS=['مدیر منطقه','مدیر اجرایی','هدف سال','قرارداد ستادی','قرارداد فرانچایز','مجموع قرارداد','باقیمانده','قرارداد ستادی جدید','قرارداد فرانچایز جدید','فرانچایز در حال تکمیل','تحقق','تعهد تا پایان هفته','تعهد تا پایان آذر','مانده هدف تا پایان هفته','مانده هدف تا پایان ماه'];
 const $=id=>document.getElementById(id), fmt=n=>Number(n||0).toLocaleString('fa-IR'), pct=n=>Number.isFinite(n)?n.toLocaleString('fa-IR',{maximumFractionDigits:1})+'٪':'—';
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -478,61 +473,6 @@ async function refresh(manual=false){
     if(manual)setStatus('● دسترسی مستقیم به گوگل محدود است؛ داده GitHub نمایش داده شد','warn');
   }catch(err){if(!ALL.length)setStatus('● دریافت داده ناموفق: '+err.message,'fail');else setStatus('● اتصال ناموفق؛ داده قبلی نمایش داده می‌شود','fail');$('dataWarnings').textContent=errors.join(' / ')+' / GitHub: '+err.message}
   finally{b.disabled=false;b.textContent='↻ بروزرسانی فوری'}
-}
-async function refreshWithWorkflow(){
-  if(DISPATCH_BUSY)return;
-  if(!DISPATCH_ENDPOINT){
-    // Safe no-server fallback: refresh the published Google Sheets and GitHub snapshot.
-    await Promise.all([refresh(true),loadContracts(true)]);
-    setStatus('● شیت‌ها بروزرسانی شدند؛ برای اجرای مستقیم Workflow، آدرس سرویس امن را در کد تنظیم کن','warn');
-    return;
-  }
-  if(!REFRESH_ADMIN_KEY){
-    const entered=window.prompt('کلید اختصاصی اجرای Workflow را وارد کن (این کلید در کد سایت ذخیره نمی‌شود):');
-    if(entered===null)return;
-    if(!entered.trim()){setStatus('● کلید اجرای Workflow وارد نشده است','warn');return}
-    REFRESH_ADMIN_KEY=entered.trim();
-  }
-  DISPATCH_BUSY=true;
-  const button=$('refreshBtn');
-  button.disabled=true;button.textContent='درخواست اجرای Workflow...';
-  setStatus('● در حال ارسال دستور اجرا به GitHub','warn');
-  try{
-    const before=await Promise.allSettled([getJSON('contracts.json'),getJSON('data.json')]);
-    const prevContract=before[0].status==='fulfilled'?before[0].value.updatedAt:'';
-    const prevData=before[1].status==='fulfilled'?before[1].value.updatedAt:'';
-    const response=await fetch(DISPATCH_ENDPOINT,{
-      method:'POST',mode:'cors',cache:'no-store',
-      headers:{'Content-Type':'application/json','X-Refresh-Key':REFRESH_ADMIN_KEY},
-      body:JSON.stringify({action:'dispatch'})
-    });
-    if(!response.ok){
-      if(response.status===401){REFRESH_ADMIN_KEY='';throw Error('کلید اجرای Workflow نادرست است')}
-      throw Error('خطای ارسال درخواست Workflow (HTTP '+response.status+')');
-    }
-    setStatus('● درخواست اجرای Workflow ثبت شد؛ در حال بررسی انتشار داده‌های جدید','warn');
-    button.textContent='در حال همگام‌سازی...';
-    await Promise.allSettled([refresh(true),loadContracts(true)]);
-    let changed=false;
-    // Only the browser polls. This does not claim that workflow has already completed.
-    for(let i=0;i<16;i++){
-      await new Promise(resolve=>setTimeout(resolve,15000));
-      const states=await Promise.allSettled([getJSON('contracts.json'),getJSON('data.json')]);
-      const nextContract=states[0].status==='fulfilled'?states[0].value.updatedAt:'';
-      const nextData=states[1].status==='fulfilled'?states[1].value.updatedAt:'';
-      if((nextContract&&nextContract!==prevContract)||(nextData&&nextData!==prevData)){
-        changed=true;
-        await Promise.allSettled([refresh(true),loadContracts(true)]);
-        setStatus('● فایل داده GitHub تازه شد؛ اطلاعات داشبورد مجدداً خوانده شد','ok');
-        break;
-      }
-    }
-    if(!changed)setStatus('● دستور اجرا ارسال شد؛ تغییر جدیدی در فایل‌های داده مشاهده نشد. نتیجه را در GitHub Actions بررسی کن.','warn');
-  }catch(error){
-    setStatus('● '+error.message+'؛ می‌توانی از «اجرای دستی GitHub» استفاده کنی','fail');
-  }finally{
-    DISPATCH_BUSY=false;button.disabled=false;button.textContent='↻ بروزرسانی و اجرای Workflow';
-  }
 }
 function openWorkflow(){window.open(WORKFLOW_URL,'_blank','noopener,noreferrer')}
 async function startup(){try{const c=await getJSON('commitment_config.json');CONFIG={...CONFIG,...c}}catch(e){}try{const h=await getJSON('history.json');let s=h.snapshots||[];LATEST_HISTORY=s;const last=s.at(-1),prev=s.at(-2);$('historyInfo').textContent=last?`${fmt(s.length)} نسخه تغییرات ذخیره شده · آخرین تغییر: ${stamp(last.capturedAt)}${prev?' · نسخه قبل: '+stamp(prev.capturedAt):''}`:'هنوز نسخه تاریخی ثبت نشده است.'}catch(e){LATEST_HISTORY=[];$('historyInfo').textContent='فایل تاریخچه در دسترس نیست؛ محاسبه عملکرد واقعی به تاریخچه نیاز دارد.'}populateBaselines();await Promise.all([refresh(false),loadContracts(false)])}
