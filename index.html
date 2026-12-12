@@ -87,14 +87,25 @@ box-shadow:0 22px 44px rgba(14,9,2,.36),inset 0 1px 0 rgba(255,244,212,.06),inse
 .execcommit .row{justify-content:space-between}
 @media(max-width:1400px){.promise2-metrics.month-grid,.exec-focus-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.promise2-metrics.month-grid,.exec-focus-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.promise2-cardstat .value{font-size:clamp(35px,8vw,60px)}}
+
+/* Verified session baseline selected from actual contract-history snapshots. */
+.baselinebar{margin:-5px 0 16px;padding:13px 15px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid #36627b;border-radius:16px;background:linear-gradient(115deg,#112b38,#0d1826)}
+.baselinebar label{font-size:15px;font-weight:900;color:#b9dcf1;white-space:nowrap}
+.baselinebar select{flex:1;min-width:210px;max-width:570px}
+.baselinebar .baselineinfo{font-size:13px;color:#c0d0e3;flex:1;min-width:240px}
+.baselinebar .baselineinfo.ok{color:#74e9ba}
+.baselinebar .baselineinfo.warn{color:#ffce86}
+.exec-focus-meta.note{border-top:1px solid #b1c3d522;padding-top:10px}
+@media(max-width:700px){.baselinebar select{max-width:none;width:100%}.baselinebar .baselineinfo{min-width:100%}}
 </style></head><body><main class="app">
 <header class="header"><div class="brand"><span class="logo">🏁</span><div><strong>Daily Market — Commitment Championship</strong><div class="small">پایش عملکرد توسعه و پاسخ‌گویی به تعهدات مناطق</div></div></div><div class="actions"><span class="state" id="status">در حال دریافت...</span><span class="pill" id="updated">—</span><button class="btn green" id="refreshBtn" onclick="refresh(true)">↻ بروزرسانی فوری</button><button class="btn" onclick="openWorkflow()">اجرای آپدیت GitHub</button></div></header>
 <div class="intro"><div class="eyebrow">EXECUTIVE PERFORMANCE & COMMITMENT CENTER</div><h1>قهرمانی توسعه مناطق | عملکرد و تعهد</h1><p>تحقق واقعی هدف سالانه در کنار فاصله هر منطقه تا تعهد اعلام‌شده در جلسات پیگیری</p></div>
+<div class="baselinebar"><label for="baselineSelect">مبنای جلسه برای محاسبه قرارداد آورده‌شده</label><select class="control" id="baselineSelect" onchange="chooseBaseline(this.value)"><option value="">انتخاب نسخه تاریخی جلسه (ضروری برای عملکرد واقعی)</option></select><span class="baselineinfo warn" id="baselineInfo">در حال دریافت تاریخچه برای انتخاب تاریخ جلسه...</span></div>
 <section class="kpis" id="kpis"></section>
 <div class="filterbar"><input id="q" class="control" placeholder="جستجوی مدیر منطقه یا مدیر اجرایی" oninput="render()"><select class="control" id="ex" onchange="render()"><option value="">همه مدیران اجرایی</option></select><select class="control" id="sort" onchange="render()"><option value="pct">رتبه: تحقق هدف سال</option><option value="contracts">بیشترین قرارداد قطعی</option><option value="remaining">کمترین مانده هدف</option><option value="monthly">کمترین فاصله از تعهد ماه</option></select><select class="control" id="commitFilter" onchange="render()"><option value="">همه وضعیت‌های تعهد</option><option value="unassigned">تعهد ماهانه اخذ نشده</option><option value="behind">مانده مثبت از تعهد ماه</option><option value="met">تعهد ماهانه محقق‌شده</option></select><span class="small" id="count"></span></div>
 <section class="panel"><div class="panel-head"><div><h2>EXECUTIVE COMMAND ARENA | مدیران اجرایی</h2><p>تحقق وزنی هدف سالانه در مناطق تحت مدیریت هر مدیر اجرایی</p></div><span class="pill">۵ مدیر اجرایی، یک ردیف</span></div><div class="execscroll"><div id="execs" class="execgrid"></div></div></section>
 <section class="panel"><div class="panel-head"><div><h2>REGIONAL COMMITMENT STANDINGS | مناطق</h2><p>قرارداد قطعی، هدف، فرانچایزهای در تکمیل و سنجش فاصله واقعی تا تعهد</p></div><span class="pill" id="regionCount">—</span></div><div id="regions" class="regions"></div></section>
-<section class="historypanel"><h2>تاریخچه پایش داده‌ها</h2><p id="historyInfo">در حال خواندن تاریخچه...</p><div class="warnings" id="dataWarnings"></div><details><summary>راهنمای به‌روزرسانی و تفسیر تعهدات</summary><p style="margin-top:8px">دکمه «بروزرسانی فوری» ابتدا CSV منتشرشده گوگل را مستقیماً می‌خواند. اگر مرورگر دریافت مستقیم را محدود کند، آخرین data.json مخزن بارگذاری می‌شود؛ در این حالت زمان آخرین همگام‌سازی به‌صورت واضح نمایش داده می‌شود. دکمه «اجرای آپدیت GitHub» صفحه اجرای دستی Workflow را باز می‌کند؛ این عمل نیازمند ورود مالک به GitHub و کلیک Run workflow است. اجرای زمان‌بندی‌شده حدود هر یک ساعت انجام می‌شود، ولی GitHub ممکن است تأخیر داشته باشد. وضعیت انجام‌نشدن تعهد ماه در موعد، تنها در صورت تنظیم تاریخ سررسید نشان داده می‌شود. تعهد اخذنشده با صفر متفاوت است.</p></details></section>
+<section class="historypanel"><h2>تاریخچه پایش داده‌ها</h2><p id="historyInfo">در حال خواندن تاریخچه...</p><div class="warnings" id="dataWarnings"></div><details><summary>راهنمای به‌روزرسانی و تفسیر تعهدات</summary><p style="margin-top:8px">مبنای جلسه را از نسخه‌های تاریخی انتخاب کنید. انتخاب در همین مرورگر ذخیره می‌شود؛ برای یکسان بودن آن در دستگاه همه مدیران، timestamp نسخه مبنا را در کلید baselineSnapshotAt فایل commitment_config.json قرار دهید. قرارداد آورده‌شده مدیر اجرایی = مجموع قرارداد قطعی فعلی تمام مناطق زیرمجموعه − مجموع قرارداد قطعی همان مناطق در نسخه تاریخی جلسه. داده غایب در تاریخچه به جای صفر با — مشخص می‌شود. دکمه «بروزرسانی فوری» ابتدا CSV منتشرشده گوگل را مستقیماً می‌خواند. اگر مرورگر دریافت مستقیم را محدود کند، آخرین data.json مخزن بارگذاری می‌شود؛ در این حالت زمان آخرین همگام‌سازی به‌صورت واضح نمایش داده می‌شود. دکمه «اجرای آپدیت GitHub» صفحه اجرای دستی Workflow را باز می‌کند؛ این عمل نیازمند ورود مالک به GitHub و کلیک Run workflow است. اجرای زمان‌بندی‌شده حدود هر یک ساعت انجام می‌شود، ولی GitHub ممکن است تأخیر داشته باشد. وضعیت انجام‌نشدن تعهد ماه در موعد، تنها در صورت تنظیم تاریخ سررسید نشان داده می‌شود. تعهد اخذنشده با صفر متفاوت است.</p></details></section>
 </main><script>
 'use strict';
 const PUBLISHED_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQb-14w0moHzpHPQfsrZ8doUrIfJMmw2019w6YSLvGOaJjQYxxHW7xG5U-HMQHEu6J-elWNNoVu14Fp/pub?gid=980860521&single=true&output=csv';
@@ -105,7 +116,7 @@ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const clean=s=>String(s??'').replace(/ي/g,'ی').replace(/ك/g,'ک').trim();
 const digits=s=>String(s??'').replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632));
 function toNum(s){const v=digits(clean(s)).replace(/[,٬\s]/g,'');if(v===''||v==='عدم تخصیص'||v==='—'||v==='-')return null;const n=Number(v);return Number.isFinite(n)?n:null}
-let ALL=[], CONFIG={monthlyDueDate:'',meetingDate:''},LATEST_HISTORY=null, currentSource='snapshot';
+let ALL=[], CONFIG={monthlyDueDate:'',meetingDate:'',baselineSnapshotAt:''},LATEST_HISTORY=null, BASELINE_SNAPSHOT=null, currentSource='snapshot';
 function parseCSV(txt){let rows=[],row=[],v='',q=false;txt=txt.replace(/^\uFEFF/,'');for(let i=0;i<txt.length;i++){let c=txt[i];if(q){if(c==='"'&&txt[i+1]==='"'){v+='"';i++}else if(c==='"')q=false;else v+=c}else if(c==='"')q=true;else if(c===','){row.push(v);v=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&txt[i+1]==='\n')i++;row.push(v);if(row.some(x=>x!==''))rows.push(row);row=[];v=''}else v+=c}if(v!==''||row.length){row.push(v);rows.push(row)}return rows}
 function parseRows(rows){if(!rows.length||HEADERS.some((h,i)=>clean(rows[0][i])!==h))throw Error('ستون‌های شیت با ساختار ۱۵ ستونی مورد انتظار تطابق ندارند');let data=[];for(const r of rows.slice(1)){let name=clean(r[0]),target=toNum(r[2]);if(!name||!target||target<=0)continue;let d={name,exec:clean(r[1])||'تعیین نشده',target,hq:toNum(r[3]),fr:toNum(r[4]),contracts:toNum(r[5]),remaining:toNum(r[6]),completing:toNum(r[9])??0,weeklyCommit:toNum(r[11]),monthlyCommit:toNum(r[12]),weeklyPlannedRemaining:toNum(r[13]),monthlyPlannedRemaining:toNum(r[14])};if(d.hq===null||d.fr===null||d.contracts!==d.hq+d.fr||d.remaining!==d.target-d.contracts)throw Error('مغایرت عددی در ردیف '+name);data.push(d)}if(data.length<20||data.length>40)throw Error('تعداد مناطق خارج از محدوده مورد انتظار');return data}
 function normalizeData(data){if(!Array.isArray(data)||data.length<20)throw Error('فایل داده ناقص است');return data.map(d=>{let x={...d};for(let k of ['target','hq','fr','contracts','remaining','completing','weeklyCommit','monthlyCommit','weeklyPlannedRemaining','monthlyPlannedRemaining']){x[k]=x[k]===null||x[k]===undefined||x[k]===''?null:Number(x[k]);if(x[k]!==null&&!Number.isFinite(x[k]))x[k]=null}x.name=clean(x.name);x.exec=clean(x.exec);if(x.target<=0||x.contracts!==x.hq+x.fr)throw Error('مغایرت مجموع قرارداد در '+x.name);if(x.remaining===null)x.remaining=x.target-x.contracts;if(x.remaining!==x.target-x.contracts)throw Error('مغایرت مانده هدف در '+x.name);return x})}
@@ -137,6 +148,39 @@ function mergeGilan(data){
 }
 // یک مبنای واحد برای عملکرد واقعی، مستقل از نوع تعهد.
 // مبنا = تعهد ثبت شده + مانده هدف وعده داده شده در همان جلسه.
+// Fixed historical baseline: baseline contracts never depend on editable commitments M/O.
+function historicRow(name){
+  if(!BASELINE_SNAPSHOT||!Array.isArray(BASELINE_SNAPSHOT.regions))return null;
+  return BASELINE_SNAPSHOT.regions.find(x=>clean(x.name)===clean(name))||null;
+}
+function historicProgress(d){
+  if(!BASELINE_SNAPSHOT)return null;
+  const parts=d.subregions||[d];
+  let net=0;
+  for(const item of parts){
+    const old=historicRow(item.name);
+    if(!old||!Number.isFinite(Number(old.contracts))||!Number.isFinite(Number(item.contracts)))return null;
+    net+=Number(item.contracts)-Number(old.contracts);
+  }
+  return net; // Keep negative changes visible: could be reversals or data corrections.
+}
+function chooseBaseline(timestamp){
+  BASELINE_SNAPSHOT=(LATEST_HISTORY||[]).find(x=>x.capturedAt===timestamp)||null;
+  try{if(timestamp)localStorage.setItem('dailyMarketBaselineSnapshot',timestamp);else localStorage.removeItem('dailyMarketBaselineSnapshot')}catch(_e){}
+  const info=$('baselineInfo');
+  info.className='baselineinfo '+(BASELINE_SNAPSHOT?'ok':'warn');
+  info.textContent=BASELINE_SNAPSHOT?'مبنای ثابت: '+stamp(BASELINE_SNAPSHOT.capturedAt)+' · قرارداد آورده‌شده = قرارداد قطعی امروز − قرارداد قطعی این نسخه':'تا انتخاب نسخه تاریخی جلسه، مقدار قرارداد آورده‌شده واقعی با «—» نشان داده می‌شود.';
+  if(ALL.length)render();
+}
+function populateBaselines(){
+  const el=$('baselineSelect');const snapshots=(LATEST_HISTORY||[]).filter(s=>s.capturedAt&&Array.isArray(s.regions));
+  const previous=el.value;
+  el.innerHTML='<option value="">انتخاب نسخه تاریخی جلسه (ضروری برای عملکرد واقعی)</option>'+snapshots.slice().reverse().map(s=>`<option value="${safe(s.capturedAt)}">${safe(stamp(s.capturedAt))} · ${fmt(s.regions.length)} منطقه</option>`).join('');
+  let chosen=CONFIG.baselineSnapshotAt||previous;
+  if(!chosen){try{chosen=localStorage.getItem('dailyMarketBaselineSnapshot')||''}catch(_e){}}
+  if(snapshots.some(s=>s.capturedAt===chosen)){el.value=chosen;chooseBaseline(chosen)}
+  else{el.value='';chooseBaseline('')}
+}
 function commitmentBaseline(d){
   if(d.subregions){
     const sub=d.subregions;
@@ -157,6 +201,7 @@ function commitmentBaseline(d){
   return {available:true,value:d.monthlyCommit+d.monthlyPlannedRemaining,conflict:false,incomplete:false};
 }
 function realizedSinceMeeting(d){
+  if(BASELINE_SNAPSHOT)return historicProgress(d);
   const b=commitmentBaseline(d);
   return b.available?Math.max(0,b.value-d.remaining):null;
 }
@@ -177,11 +222,11 @@ function promiseHTML(d,p){
   const e=evaluation(d,'monthly');
   if(!e.assigned)return '';
   const unknown=e.progress===null;
-  const done=unknown?null:Math.max(0,e.progress);
+  const done=unknown?null:e.progress;
   const reached=!unknown&&e.delta===0;
   const statusClass=unknown?'neutral':reached?'positive':e.expired?'negative':'neutral';
   const statusText=unknown?'مبنای تعهد ناقص':reached?'تعهد محقق‌شده':e.expired?'موعد گذشته':'در حال پیگیری';
-  const summary=unknown?'مانده تعهد ماه با فرض صفر نمایش داده شده؛ برای محاسبه قرارداد آورده‌شده، ستون O تکمیل شود':reached?'تعهد ماهانه محقق شده':`${fmt(e.delta)} قرارداد مانده از تعهد ماه`;
+  const summary=unknown?(BASELINE_SNAPSHOT?'نسخه مبنای انتخاب‌شده برای این منطقه داده کافی ندارد':'مانده تعهد ماه با فرض صفر نمایش داده شده؛ برای محاسبه برآورد، ستون O تکمیل شود'):reached?'تعهد ماهانه محقق شده':`${fmt(e.delta)} قرارداد مانده از تعهد ماه`;
   return `<section class="promise2 month">
     <div class="promise2-head"><span class="promise2-kicker">تعهد تا پایان ماه</span><span class="promise2-state ${statusClass}">${statusText}</span></div>
     <div class="promise2-metrics month-grid">
@@ -190,7 +235,7 @@ function promiseHTML(d,p){
       <div class="promise2-cardstat month-gap"><div class="label">مانده از تعهد ماه</div><div class="value">${fmt(e.delta??0)}</div></div>
       <div class="promise2-cardstat target-remaining"><div class="label">مانده از هدف کل</div><div class="value">${fmt(d.remaining)}</div></div>
     </div>
-    <div class="promise2-summary"><div class="main">${summary}</div><div class="sub">${e.due?'سررسید: '+safe(e.due):'موعد در تنظیمات ثبت نشده'}</div></div>
+    <div class="promise2-summary"><div class="main">${summary}</div><div class="sub">${BASELINE_SNAPSHOT?'عملکرد واقعی بر اساس نسخه تاریخی جلسه':'عملکرد برآوردی بر اساس ستون‌های M و O'} · ${e.due?'سررسید: '+safe(e.due):'موعد ثبت نشده'}</div></div>
   </section>`;
 }
 function commitmentsHTML(d){
@@ -199,7 +244,7 @@ function commitmentsHTML(d){
 function executiveCommitmentCard(g,p){
   if(p!=='monthly'||!g.monthlyAssigned)return '';
   const incomplete=g.monthlyUnknown>0;
-  const done=incomplete?null:g.monthlyDone;
+  const done=g.actualUnknown||!BASELINE_SNAPSHOT?null:g.actualDone;
   const gap=g.monthlyGap;
   const rate=done===null?0:g.monthlyCommit>0?Math.min(100,Math.max(0,100*done/g.monthlyCommit)):100;
   return `<section class="promise2 month"><div class="promise2-head"><span class="promise2-kicker">تعهد ماهانه مدیر اجرایی</span><span class="promise2-state">${fmt(g.monthlyAssigned)} منطقه دارای تعهد</span></div>
@@ -209,7 +254,7 @@ function executiveCommitmentCard(g,p){
     <div class="exec-focus-metric remaining-month"><label>مانده از تعهد ماه</label><strong>${fmt(gap)}</strong></div>
     <div class="exec-focus-metric remaining-year"><label>مانده از هدف کل</label><strong>${fmt(g.remaining)}</strong></div>
   </div>
-  <div class="exec-focus-meta">${incomplete?'مانده نامشخص هر منطقه صفر منظور شده؛ قرارداد آورده‌شده همچنان نیاز به ستون O دارد':'قراردادهای آورده‌شده فقط برای مناطق دارای تعهد ماهانه محاسبه شده‌اند.'}</div>
+  <div class="exec-focus-meta">${!BASELINE_SNAPSHOT?'برای نمایش عملکرد واقعی، تاریخ نسخه مبنای جلسه را در بالای داشبورد انتخاب کنید.':g.actualUnknown?'داده تاریخی بعضی مناطق ناقص است؛ عملکرد واقعی تا تکمیل تاریخچه نامشخص می‌ماند.':`قرارداد آورده‌شده: خالص تغییر قرارداد قطعی تمام ${fmt(g.regions)} منطقه تحت مدیریت، مستقل از ثبت تعهد ماهانه.`}${incomplete?' · مانده تعهد نامشخص صفر محاسبه شده.':''}</div>
   <div class="exec-focus-progress"><i style="width:${rate}%"></i></div></section>`;
 }
 function render(){
@@ -241,23 +286,27 @@ function render(){
  const baseForExec=executive?ALL.filter(d=>d.exec===executive):ALL.filter(d=>(!search||(d.name+' '+d.exec).toLowerCase().includes(search)));
  const execMap=new Map();
  baseForExec.forEach(d=>{
-   let g=execMap.get(d.exec)||{name:d.exec,target:0,contracts:0,remaining:0,regions:0,completing:0,monthlyCommit:0,monthlyAssigned:0,monthlyDone:0,monthlyUnknown:0,monthlyGap:0};
+   let g=execMap.get(d.exec)||{name:d.exec,target:0,contracts:0,remaining:0,regions:0,completing:0,monthlyCommit:0,monthlyAssigned:0,monthlyDone:0,monthlyUnknown:0,monthlyGap:0,actualDone:0,actualUnknown:0};
    ['target','contracts','remaining','completing'].forEach(k=>g[k]+=d[k]||0);
    g.regions++;
+   const actual=historicProgress(d);
+   if(actual===null)g.actualUnknown++;else g.actualDone+=actual;
    const em=evaluation(d,'monthly');
    if(em.assigned){g.monthlyAssigned++;g.monthlyCommit+=em.c;g.monthlyGap+=em.delta??0;if(em.progress===null)g.monthlyUnknown++;else g.monthlyDone+=Math.max(0,em.progress)}
    execMap.set(d.exec,g);
  });
  const executives=[...execMap.values()].sort((a,b)=>b.contracts/b.target-a.contracts/a.target);
- const execCard=(g,i,selected)=>`<div class="exec"><div class="exechead"><span class="pill">${selected?'مدیر منتخب':'رتبه '+fmt(i+1)}</span><span class="small">${fmt(g.regions)} منطقه</span></div><h3>${safe(g.name)}</h3><div class="exval">${pct(g.contracts/g.target*100)}</div><div class="progress"><div style="width:${Math.min(100,g.contracts/g.target*100)}%"></div></div><div class="small">${fmt(g.contracts)} قرارداد از ${fmt(g.target)} هدف</div><div class="execbottom"><span>مانده هدف <b>${fmt(g.remaining)}</b></span><span>در تکمیل <b>${fmt(g.completing)}</b></span></div>${selected?'':g.monthlyAssigned?`<div class="execcommit"><div class="row"><span class="lbl">تعهد ماه</span><span class="nums"><b>${fmt(g.monthlyCommit)}</b> | آورده‌شده <b class="done">${g.monthlyUnknown?'—':fmt(g.monthlyDone)}</b></span></div><div class="row"><span class="lbl">مانده از تعهد ماه</span><span class="nums"><b>${fmt(g.monthlyGap)}</b></span></div></div>`:''}</div>`;
+ const execCard=(g,i,selected)=>`<div class="exec"><div class="exechead"><span class="pill">${selected?'مدیر منتخب':'رتبه '+fmt(i+1)}</span><span class="small">${fmt(g.regions)} منطقه</span></div><h3>${safe(g.name)}</h3><div class="exval">${pct(g.contracts/g.target*100)}</div><div class="progress"><div style="width:${Math.min(100,g.contracts/g.target*100)}%"></div></div><div class="small">${fmt(g.contracts)} قرارداد از ${fmt(g.target)} هدف</div><div class="execbottom"><span>مانده هدف <b>${fmt(g.remaining)}</b></span><span>در تکمیل <b>${fmt(g.completing)}</b></span></div>${selected?'':g.monthlyAssigned?`<div class="execcommit"><div class="row"><span class="lbl">تعهد ماه</span><span class="nums"><b>${fmt(g.monthlyCommit)}</b> | آورده‌شده <b class="done">${!BASELINE_SNAPSHOT||g.actualUnknown?'—':fmt(g.actualDone)}</b></span></div><div class="row"><span class="lbl">مانده از تعهد ماه</span><span class="nums"><b>${fmt(g.monthlyGap)}</b></span></div></div>`:''}</div>`;
  $('execs').classList.toggle('filtered',Boolean(executive));
  if(executive&&executives.length){
    const g=executives[0], card=executiveCommitmentCard(g,'monthly');
-   $('execs').innerHTML=`<div class="exec-focus-layout">${execCard(g,0,true)}${card?`<div class="exec-focus-commitments single">${card}</div>`:'<div class="exec-focus-empty">برای این مدیر اجرایی تعهد ماهانه‌ای ثبت نشده است.</div>'}</div>`;
+   $('execs').innerHTML=`<div class="exec-focus-layout">${execCard(g,0,true)}${card?`<div class="exec-focus-commitments single">${card}</div>`:`<div class="exec-focus-empty">تعهد ماهانه‌ای ثبت نشده است. ${BASELINE_SNAPSHOT?'خالص قراردادهای آورده‌شده از جلسه: '+(g.actualUnknown?'—':fmt(g.actualDone)):'برای محاسبه قرارداد آورده‌شده، مبنای تاریخی جلسه را انتخاب کنید.'}</div>`}</div>`;
  }else $('execs').innerHTML=executives.map((g,i)=>execCard(g,i,false)).join('')||'<p class="small">برای این فیلتر، مدیر اجرایی قابل نمایش نیست.</p>';
  $('regions').innerHTML=shown.map((d,i)=>{const p=d.contracts/d.target*100,accent=p>=60?'#16d5a0':p>=45?'#5c9cff':p>=35?'#ffc766':'#ff7388';return `<article class="region" style="--accent:${accent}"><div class="regionhead"><div class="rank">${fmt(i+1)}</div><div class="identity"><h3>${safe(d.name)}</h3><p>مدیر اجرایی: ${safe(d.exec)}</p></div><div class="mini ach"><label>پیشرفت سالانه</label><strong>${pct(p)}</strong><small>${fmt(d.contracts)} از هدف ${fmt(d.target)}</small></div><div class="mini"><label>قرارداد نهایی‌شده</label><strong>${fmt(d.contracts)}</strong><small>ستادی ${fmt(d.hq)} · فرانچایز ${fmt(d.fr)}</small></div><div class="mini"><label>مانده هدف قراردادی سال</label><strong>${fmt(d.remaining)}</strong><small>قرارداد باقی‌مانده</small></div><div class="mini"><label>فرانچایز در حال تکمیل مدارک</label><strong>${fmt(d.completing)}</strong><small>خارج از تحقق قطعی</small></div></div>${commitmentsHTML(d)}</article>`}).join('')||'<p class="small">موردی با این فیلتر پیدا نشد.</p>';
  const warns=[];
- ALL.forEach(d=>{const b=commitmentBaseline(d);if(d.monthlyCommit!==null&&!b.available)warns.push(safe(d.name)+': تعهد ماه ثبت شده، اما ستون O برای محاسبه عملکرد تکمیل نشده است');if(b.available&&b.value<d.remaining)warns.push(safe(d.name)+': مانده واقعی بیش از مانده جلسه مبناست؛ تغییر هدف یا قراردادها بررسی شود')});
+ if(!BASELINE_SNAPSHOT)warns.push('مبنای جلسه انتخاب نشده: قرارداد آورده‌شده مدیران اجرایی به‌عنوان عملکرد قطعی گزارش نمی‌شود');
+ if(BASELINE_SNAPSHOT)ALL.forEach(d=>{const h=historicProgress(d);if(h===null)warns.push(safe(d.name)+': در تاریخچه مبنای جلسه موجود نیست');else if(h<0)warns.push(safe(d.name)+': تغییر خالص قرارداد قطعی منفی است؛ برگشت یا اصلاح اطلاعات بررسی شود')});
+ ALL.forEach(d=>{const b=commitmentBaseline(d);if(!BASELINE_SNAPSHOT&&d.monthlyCommit!==null&&!b.available)warns.push(safe(d.name)+': ستون O ناقص است و عملکرد منطقه صرفاً از تعهد قابل محاسبه نیست');if(b.available&&b.value<d.remaining)warns.push(safe(d.name)+': مانده واقعی بیش از مانده جلسه مبناست؛ تغییر هدف یا قراردادها بررسی شود')});
  $('dataWarnings').textContent=warns.length?'هشدار کنترل کیفیت: '+warns.join(' | '):'';
 }
 function populate(){let cur=$('ex').value;let values=[...new Set(ALL.map(x=>x.exec))].sort((a,b)=>a.localeCompare(b,'fa'));$('ex').innerHTML='<option value="">همه مدیران اجرایی</option>'+values.map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join('');if(values.includes(cur))$('ex').value=cur}
@@ -305,6 +354,6 @@ async function refresh(manual=false){
   finally{b.disabled=false;b.textContent='↻ بروزرسانی فوری'}
 }
 function openWorkflow(){window.open(WORKFLOW_URL,'_blank','noopener,noreferrer')}
-async function startup(){try{const c=await getJSON('commitment_config.json');CONFIG={...CONFIG,...c}}catch(e){}try{const h=await getJSON('history.json');let s=h.snapshots||[];LATEST_HISTORY=s;const last=s.at(-1),prev=s.at(-2);$('historyInfo').textContent=last?`${fmt(s.length)} نسخه تغییرات ذخیره شده · آخرین تغییر: ${stamp(last.capturedAt)}${prev?' · نسخه قبل: '+stamp(prev.capturedAt):''}`:'هنوز نسخه تاریخی ثبت نشده است.'}catch(e){$('historyInfo').textContent='فایل تاریخچه هنوز منتشر نشده است.'}await refresh(false)}
+async function startup(){try{const c=await getJSON('commitment_config.json');CONFIG={...CONFIG,...c}}catch(e){}try{const h=await getJSON('history.json');let s=h.snapshots||[];LATEST_HISTORY=s;const last=s.at(-1),prev=s.at(-2);$('historyInfo').textContent=last?`${fmt(s.length)} نسخه تغییرات ذخیره شده · آخرین تغییر: ${stamp(last.capturedAt)}${prev?' · نسخه قبل: '+stamp(prev.capturedAt):''}`:'هنوز نسخه تاریخی ثبت نشده است.'}catch(e){LATEST_HISTORY=[];$('historyInfo').textContent='فایل تاریخچه در دسترس نیست؛ محاسبه عملکرد واقعی به تاریخچه نیاز دارد.'}populateBaselines();await refresh(false)}
 startup();setInterval(()=>refresh(false),60*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(false)});
 </script></body></html>
