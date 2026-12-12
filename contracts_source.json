@@ -1,0 +1,4 @@
+{
+  "csvUrl": "",
+  "help": "Publish the contracts tab only as CSV: File > Share > Publish to web > Link > select tab > CSV. Paste the resulting URL in csvUrl."
+}
