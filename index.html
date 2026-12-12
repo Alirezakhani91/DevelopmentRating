@@ -97,12 +97,21 @@ box-shadow:0 22px 44px rgba(14,9,2,.36),inset 0 1px 0 rgba(255,244,212,.06),inse
 .baselinebar .baselineinfo.warn{color:#ffce86}
 .exec-focus-meta.note{border-top:1px solid #b1c3d522;padding-top:10px}
 @media(max-width:700px){.baselinebar select{max-width:none;width:100%}.baselinebar .baselineinfo{min-width:100%}}
+
+/* Second Google Sheet: live contract names and transparent fallback */
+.contract-feed{margin-bottom:16px;background:linear-gradient(115deg,#112439,#111923);border:1px solid #335478;border-radius:16px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.contract-feed b{font-size:15px}.contract-feed p{font-size:12px;color:#a6bad2;margin:5px 0 0}.contract-link{background:linear-gradient(135deg,#174668,#15304b);border:1px solid #5188b2;color:#d9f3ff;border-radius:12px;padding:9px 13px;font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap}.contract-link:hover{background:#21547a;border-color:#76bce8}.contract-link:disabled{opacity:.55;cursor:not-allowed}
+.contract-view{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.contract-feed-status{color:#93e7ca;font-weight:800;font-size:13px}.contract-feed-status.warn{color:#ffc989}
+.contract-modal{position:fixed;inset:0;z-index:90;background:rgba(2,7,15,.8);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:15px}.contract-modal[hidden]{display:none}.contract-dialog{width:min(900px,100%);max-height:min(760px,92vh);overflow:auto;background:linear-gradient(145deg,#17263a,#0b131e);border:1px solid #456080;border-radius:22px;padding:20px;box-shadow:0 30px 90px #000b}.contract-dialog-head{display:flex;align-items:start;justify-content:space-between;gap:14px}.contract-dialog-head h2{margin:0 0 4px;font-size:23px}.contract-dialog-head p{margin:0;color:#9eb4cc;font-size:13px}.contract-close{background:#29394d;border:1px solid #45617c;color:#fff;border-radius:9px;padding:4px 12px;font-size:24px;cursor:pointer}.contract-list{display:grid;gap:9px;margin-top:18px}.contract-line{display:grid;grid-template-columns:52px minmax(0,1.3fr) minmax(125px,1fr) 100px;align-items:center;gap:9px;padding:12px;background:#0e1b2b;border:1px solid #304963;border-radius:13px}.contract-line strong{color:#f4f8ff}.contract-line span{color:#acbfd4;font-size:13px}.contract-count-note{margin-top:13px;color:#a4b9ce;font-size:13px}.contract-badge{border-radius:20px;border:1px solid #2d705a;color:#71e6b5;padding:3px 8px;display:inline-block}
+@media(max-width:680px){.contract-line{grid-template-columns:35px 1fr}.contract-line .contract-date{grid-column:2}.contract-dialog{padding:14px}.contract-dialog-head h2{font-size:19px}}
 </style></head><body><main class="app">
-<header class="header"><div class="brand"><span class="logo">🏁</span><div><strong>Daily Market — Commitment Championship</strong><div class="small">پایش عملکرد توسعه و پاسخ‌گویی به تعهدات مناطق</div></div></div><div class="actions"><span class="state" id="status">در حال دریافت...</span><span class="pill" id="updated">—</span><button class="btn green" id="refreshBtn" onclick="refresh(true)">↻ بروزرسانی فوری</button><button class="btn" onclick="openWorkflow()">اجرای آپدیت GitHub</button></div></header>
+<header class="header"><div class="brand"><span class="logo">🏁</span><div><strong>Daily Market — Commitment Championship</strong><div class="small">پایش عملکرد توسعه و پاسخ‌گویی به تعهدات مناطق</div></div></div><div class="actions"><span class="state" id="status">در حال دریافت...</span><span class="pill" id="updated">—</span><button class="btn green" id="refreshBtn" onclick="refresh(true);loadContracts(true)">↻ بروزرسانی فوری</button><button class="btn" onclick="openWorkflow()">اجرای آپدیت GitHub</button></div></header>
 <div class="intro"><div class="eyebrow">EXECUTIVE PERFORMANCE & COMMITMENT CENTER</div><h1>قهرمانی توسعه مناطق | عملکرد و تعهد</h1><p>تحقق واقعی هدف سالانه در کنار فاصله هر منطقه تا تعهد اعلام‌شده در جلسات پیگیری</p></div>
 <div class="baselinebar"><label for="baselineSelect">مبنای محاسبه کارت‌های مناطق (اختیاری)</label><select class="control" id="baselineSelect" onchange="chooseBaseline(this.value)"><option value="">اختیاری: انتخاب نسخه تاریخی برای مبنای مناطق</option></select><span class="baselineinfo warn" id="baselineInfo">در حال دریافت تاریخچه برای انتخاب تاریخ جلسه...</span></div>
 <section class="kpis" id="kpis"></section>
 <div class="filterbar"><input id="q" class="control" placeholder="جستجوی مدیر منطقه یا مدیر اجرایی" oninput="render()"><select class="control" id="ex" onchange="render()"><option value="">همه مدیران اجرایی</option></select><select class="control" id="sort" onchange="render()"><option value="pct">رتبه: تحقق هدف سال</option><option value="contracts">بیشترین قرارداد قطعی</option><option value="remaining">کمترین مانده هدف</option><option value="monthly">کمترین فاصله از تعهد ماه</option></select><select class="control" id="commitFilter" onchange="render()"><option value="">همه وضعیت‌های تعهد</option><option value="unassigned">تعهد ماهانه اخذ نشده</option><option value="behind">مانده مثبت از تعهد ماه</option><option value="met">تعهد ماهانه محقق‌شده</option></select><span class="small" id="count"></span></div>
+<div class="contract-feed" id="contractFeed"><div><b>جزئیات قراردادهای ثبت‌شده در شیت دوم</b><p>اسامی قراردادها مستقل از عدد عملکرد محاسباتی هستند؛ با هر بازخوانی، آخرین اطلاعات تب قراردادها درخواست می‌شود.</p></div><div class="contract-view"><span class="contract-feed-status warn" id="contractFeedStatus">در حال دریافت قراردادها...</span><button class="contract-link" type="button" onclick="loadContracts(true)">↻ بروزرسانی اسامی قراردادها</button><button class="contract-link" type="button" onclick="showContracts('all','')">مشاهده همه قراردادها</button></div></div>
+<div class="contract-modal" id="contractModal" hidden onclick="if(event.target===this)closeContracts()"><div class="contract-dialog" role="dialog" aria-modal="true" aria-labelledby="contractTitle"><div class="contract-dialog-head"><div><h2 id="contractTitle">جزئیات قراردادها</h2><p id="contractSubTitle"></p></div><button class="contract-close" type="button" onclick="closeContracts()" aria-label="بستن">×</button></div><div class="contract-list" id="contractList"></div><p class="contract-count-note" id="contractNote"></p></div></div>
 <section class="panel"><div class="panel-head"><div><h2>EXECUTIVE COMMAND ARENA | مدیران اجرایی</h2><p>تحقق وزنی هدف سالانه در مناطق تحت مدیریت هر مدیر اجرایی</p></div><span class="pill">۵ مدیر اجرایی، یک ردیف</span></div><div class="execscroll"><div id="execs" class="execgrid"></div></div></section>
 <section class="panel"><div class="panel-head"><div><h2>REGIONAL COMMITMENT STANDINGS | مناطق</h2><p>قرارداد قطعی، هدف، فرانچایزهای در تکمیل و سنجش فاصله واقعی تا تعهد</p></div><span class="pill" id="regionCount">—</span></div><div id="regions" class="regions"></div></section>
 <section class="historypanel"><h2>تاریخچه پایش داده‌ها</h2><p id="historyInfo">در حال خواندن تاریخچه...</p><div class="warnings" id="dataWarnings"></div><details><summary>راهنمای به‌روزرسانی و تفسیر تعهدات</summary><p style="margin-top:8px">مبنای جلسه را از نسخه‌های تاریخی انتخاب کنید. انتخاب در همین مرورگر ذخیره می‌شود؛ برای یکسان بودن آن در دستگاه همه مدیران، timestamp نسخه مبنا را در کلید baselineSnapshotAt فایل commitment_config.json قرار دهید. قرارداد آورده‌شده مدیر اجرایی = مجموع دقیق اعداد قرارداد آورده‌شده نمایش‌داده‌شده در کارت مناطق دارای تعهد ماهانه زیرمجموعه؛ کارت بدون عدد قابل محاسبه سهم صفر در جمع دارد. انتخاب نسخه تاریخی صرفاً مبنای محاسبه کارت مناطق را تغییر می‌دهد. دکمه «بروزرسانی فوری» ابتدا CSV منتشرشده گوگل را مستقیماً می‌خواند. اگر مرورگر دریافت مستقیم را محدود کند، آخرین data.json مخزن بارگذاری می‌شود؛ در این حالت زمان آخرین همگام‌سازی به‌صورت واضح نمایش داده می‌شود. دکمه «اجرای آپدیت GitHub» صفحه اجرای دستی Workflow را باز می‌کند؛ این عمل نیازمند ورود مالک به GitHub و کلیک Run workflow است. اجرای زمان‌بندی‌شده حدود هر یک ساعت انجام می‌شود، ولی GitHub ممکن است تأخیر داشته باشد. وضعیت انجام‌نشدن تعهد ماه در موعد، تنها در صورت تنظیم تاریخ سررسید نشان داده می‌شود. تعهد اخذنشده با صفر متفاوت است.</p></details></section>
@@ -116,6 +125,7 @@ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const clean=s=>String(s??'').replace(/ي/g,'ی').replace(/ك/g,'ک').trim();
 const digits=s=>String(s??'').replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632));
 function toNum(s){const v=digits(clean(s)).replace(/[,٬\s]/g,'');if(v===''||v==='عدم تخصیص'||v==='—'||v==='-')return null;const n=Number(v);return Number.isFinite(n)?n:null}
+let CONTRACT_ROWS=[], CONTRACT_FEED='', CONTRACT_ERROR='', CONTRACT_UPDATED='';
 let ALL=[], CONFIG={monthlyDueDate:'',meetingDate:'',baselineSnapshotAt:''},LATEST_HISTORY=null, BASELINE_SNAPSHOT=null, currentSource='snapshot';
 function parseCSV(txt){let rows=[],row=[],v='',q=false;txt=txt.replace(/^\uFEFF/,'');for(let i=0;i<txt.length;i++){let c=txt[i];if(q){if(c==='"'&&txt[i+1]==='"'){v+='"';i++}else if(c==='"')q=false;else v+=c}else if(c==='"')q=true;else if(c===','){row.push(v);v=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&txt[i+1]==='\n')i++;row.push(v);if(row.some(x=>x!==''))rows.push(row);row=[];v=''}else v+=c}if(v!==''||row.length){row.push(v);rows.push(row)}return rows}
 function parseRows(rows){if(!rows.length||HEADERS.some((h,i)=>clean(rows[0][i])!==h))throw Error('ستون‌های شیت با ساختار ۱۵ ستونی مورد انتظار تطابق ندارند');let data=[];for(const r of rows.slice(1)){let name=clean(r[0]),target=toNum(r[2]);if(!name||!target||target<=0)continue;let d={name,exec:clean(r[1])||'تعیین نشده',target,hq:toNum(r[3]),fr:toNum(r[4]),contracts:toNum(r[5]),remaining:toNum(r[6]),completing:toNum(r[9])??0,weeklyCommit:toNum(r[11]),monthlyCommit:toNum(r[12]),weeklyPlannedRemaining:toNum(r[13]),monthlyPlannedRemaining:toNum(r[14])};if(d.hq===null||d.fr===null||d.contracts!==d.hq+d.fr||d.remaining!==d.target-d.contracts)throw Error('مغایرت عددی در ردیف '+name);data.push(d)}if(data.length<20||data.length>40)throw Error('تعداد مناطق خارج از محدوده مورد انتظار');return data}
@@ -257,6 +267,78 @@ function executiveCommitmentCard(g,p){
   <div class="exec-focus-meta">${`قرارداد آورده‌شده برابر مجموع اعداد نمایش‌داده‌شده در کارت مناطق دارای تعهد ماهانه است.`}${g.actualUnknown?' · '+fmt(g.actualUnknown)+' کارت بدون عدد قابل محاسبه، با سهم صفر در مجموع لحاظ شده است.':''}${incomplete?' · مانده تعهد نامشخص صفر محاسبه شده.':''}</div>
   <div class="exec-focus-progress"><i style="width:${rate}%"></i></div></section>`;
 }
+
+// The contract-details tab is the second sheet of the same workbook.
+// Public link requires Google Sheets: Share -> General access -> Anyone with the link -> Viewer.
+const CONTRACT_SHEET_ID='14Lt1ZKK3aoNSfrsi-FzKbLVEQzOp5nzzc5KFf_mILBU';
+const CONTRACT_GID='639599202';
+const contractKey=s=>clean(s).replace(/[\u200c\u200f\u200e\u0640\-–—_.,،؛\s]/g,'').toLowerCase();
+function parseContractRecords(rows){
+  const normalized=rows.map(r=>Array.isArray(r)?r.map(x=>clean(x)):[]);
+  const heading=normalized.findIndex(r=>contractKey(r[0])===contractKey('مدیر منطقه') && contractKey(r[2])===contractKey('قرارداد'));
+  if(heading<0)throw Error('سرستون‌های شیت قراردادها یافت نشد (مدیر منطقه / ماه قرارداد / قرارداد)');
+  const data=normalized.slice(heading+1).filter(r=>r[0]&&r[2]&&contractKey(r[0])!==contractKey('جمع کل')).map(r=>({manager:r[0],month:String(r[1]||''),contract:r[2]}));
+  if(data.length===0)throw Error('در شیت قراردادها ردیفی پیدا نشد');
+  return data;
+}
+function contractsViaGviz(){
+  return new Promise((resolve,reject)=>{
+    const cb='dmContracts_'+Math.random().toString(36).slice(2);
+    const script=document.createElement('script');let finished=false;
+    const timeout=setTimeout(()=>done(new Error('مهلت پاسخ شیت قراردادها تمام شد')),14000);
+    function done(err,data){if(finished)return;finished=true;clearTimeout(timeout);script.remove();try{delete window[cb]}catch(e){}err?reject(err):resolve(data)}
+    window[cb]=(res)=>{
+      try{if(res.status!=='ok')throw Error('عدم دسترسی به تب قراردادها: '+(res.errors?.[0]?.detailed_message||res.status));
+        const table=res.table||{};
+        let rows=(table.rows||[]).map(r=>(r.c||[]).map(c=>c?.f??c?.v??''));
+        let head=(table.cols||[]).map(c=>c.label||'');
+        if(head.some(Boolean))rows.unshift(head);
+        done(null,parseContractRecords(rows));
+      }catch(e){done(e)}
+    };
+    script.onerror=()=>done(new Error('خواندن مستقیم شیت قراردادها ناموفق بود'));
+    script.src='https://docs.google.com/spreadsheets/d/'+CONTRACT_SHEET_ID+'/gviz/tq?gid='+CONTRACT_GID+'&headers=0&tqx='+encodeURIComponent('out:json;responseHandler:'+cb)+'&_='+Date.now();
+    document.head.appendChild(script);
+  });
+}
+async function loadContracts(manual=false){
+  const state=$('contractFeedStatus'); if(!state)return;
+  state.textContent='در حال دریافت نسخه جدید...';state.classList.remove('warn');
+  let failures=[];
+  try{
+    const items=await contractsViaGviz();
+    CONTRACT_ROWS=items;CONTRACT_FEED='زنده از Google Sheets';CONTRACT_UPDATED=new Date().toISOString();CONTRACT_ERROR='';
+    state.textContent=fmt(items.length)+' قرارداد · مستقیم از Google Sheets';
+  }catch(e){
+    failures.push(e.message);
+    try{
+      const res=await fetch('./contracts.csv?_='+Date.now(),{cache:'no-store'});
+      if(!res.ok)throw Error('فایل پشتیبان موجود نیست');
+      const items=parseContractRecords(parseCSV(await res.text()));
+      CONTRACT_ROWS=items;CONTRACT_FEED='نسخه پشتیبان CSV (غیرزنده)';CONTRACT_ERROR=failures.join(' / ');
+      state.textContent=fmt(items.length)+' قرارداد · نسخه پشتیبان، نه زنده';state.classList.add('warn');
+    }catch(e2){CONTRACT_ERROR=failures.concat(e2.message).join(' / ');state.textContent='دریافت جزئیات قراردادها ناموفق';state.classList.add('warn');}
+  }
+  if(!CONTRACT_ERROR)state.classList.remove('warn');
+  if(manual&&CONTRACT_ERROR)state.title=CONTRACT_ERROR;
+  if(!$('contractModal').hidden){const scope=$('contractModal').dataset.scope||'all',name=$('contractModal').dataset.name||'';showContracts(scope,name)}
+}
+function managerNamesForRegion(d){return d.subregions?d.subregions.map(x=>x.name):[d.name]}
+function showContracts(scope,name){
+  const modal=$('contractModal');modal.dataset.scope=scope;modal.dataset.name=name;
+  let regions=scope==='exec'?ALL.filter(d=>d.exec===name).map(d=>d.name):scope==='region'?(mergeGilan(ALL).find(d=>d.name===name)?.subregions?.map(x=>x.name)||[name]):[];
+  const matching=scope==='all'?CONTRACT_ROWS:CONTRACT_ROWS.filter(item=>regions.some(r=>contractKey(r)===contractKey(item.manager)));
+  const title=scope==='all'?'تمام قراردادهای شیت دوم':scope==='exec'?'قراردادهای مدیر اجرایی: '+name:'قراردادهای منطقه: '+name;
+  $('contractTitle').textContent=title;
+  $('contractSubTitle').textContent=fmt(matching.length)+' ردیف ثبت‌شده · '+(CONTRACT_FEED||'منبع نامشخص');
+  $('contractList').innerHTML=matching.length?matching.map((r,i)=>`<div class="contract-line"><span>${fmt(i+1)}</span><strong>${safe(r.contract)}</strong><span>${safe(r.manager)}</span><span class="contract-date">${safe(r.month)}</span></div>`).join(''):'<p class="small">برای این نام مدیر منطقه در فایل قراردادها موردی یافت نشد. ممکن است نام در دو شیت متفاوت ثبت شده باشد.</p>';
+  const unknown=scope==='all'?[]:CONTRACT_ROWS.filter(item=>!ALL.some(d=>contractKey(d.name)===contractKey(item.manager)));
+  $('contractNote').textContent=(CONTRACT_ERROR?'دسترسی زنده ناموفق: '+CONTRACT_ERROR+' · ':'')+'تعداد اسامی موجود در شیت قراردادها الزاماً برابر قرارداد آورده‌شده محاسباتی از جلسه مبنا نیست.'+(unknown.length?' · '+fmt(unknown.length)+' ردیف از شیت قراردادها نیازمند تطبیق نام مدیر منطقه است.':'');
+  modal.hidden=false;
+}
+function closeContracts(){$('contractModal').hidden=true}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeContracts()});
+
 function render(){
  if(!ALL.length)return;
  const search=clean($('q').value).toLowerCase(), executive=$('ex').value, mode=$('sort').value, filter=$('commitFilter').value;
@@ -300,13 +382,13 @@ function render(){
    execMap.set(d.exec,g);
  });
  const executives=[...execMap.values()].sort((a,b)=>b.contracts/b.target-a.contracts/a.target);
- const execCard=(g,i,selected)=>`<div class="exec"><div class="exechead"><span class="pill">${selected?'مدیر منتخب':'رتبه '+fmt(i+1)}</span><span class="small">${fmt(g.regions)} منطقه</span></div><h3>${safe(g.name)}</h3><div class="exval">${pct(g.contracts/g.target*100)}</div><div class="progress"><div style="width:${Math.min(100,g.contracts/g.target*100)}%"></div></div><div class="small">${fmt(g.contracts)} قرارداد از ${fmt(g.target)} هدف</div><div class="execbottom"><span>مانده هدف <b>${fmt(g.remaining)}</b></span><span>در تکمیل <b>${fmt(g.completing)}</b></span></div>${selected?'':g.monthlyAssigned?`<div class="execcommit"><div class="row"><span class="lbl">تعهد ماه</span><span class="nums"><b>${fmt(g.monthlyCommit)}</b> | آورده‌شده <b class="done">${fmt(g.actualDone)}</b></span></div><div class="row"><span class="lbl">مانده از تعهد ماه</span><span class="nums"><b>${fmt(g.monthlyGap)}</b></span></div></div>`:''}</div>`;
+ const execCard=(g,i,selected)=>`<div class="exec"><div class="exechead"><span class="pill">${selected?'مدیر منتخب':'رتبه '+fmt(i+1)}</span><span class="small">${fmt(g.regions)} منطقه</span></div><h3>${safe(g.name)}</h3><button class="contract-link" type="button" onclick="showContracts('exec',decodeURIComponent('${encodeURIComponent(g.name)}'))">اسامی قراردادهای زیرمجموعه</button><div class="exval">${pct(g.contracts/g.target*100)}</div><div class="progress"><div style="width:${Math.min(100,g.contracts/g.target*100)}%"></div></div><div class="small">${fmt(g.contracts)} قرارداد از ${fmt(g.target)} هدف</div><div class="execbottom"><span>مانده هدف <b>${fmt(g.remaining)}</b></span><span>در تکمیل <b>${fmt(g.completing)}</b></span></div>${selected?'':g.monthlyAssigned?`<div class="execcommit"><div class="row"><span class="lbl">تعهد ماه</span><span class="nums"><b>${fmt(g.monthlyCommit)}</b> | آورده‌شده <b class="done">${fmt(g.actualDone)}</b></span></div><div class="row"><span class="lbl">مانده از تعهد ماه</span><span class="nums"><b>${fmt(g.monthlyGap)}</b></span></div></div>`:''}</div>`;
  $('execs').classList.toggle('filtered',Boolean(executive));
  if(executive&&executives.length){
    const g=executives[0], card=executiveCommitmentCard(g,'monthly');
    $('execs').innerHTML=`<div class="exec-focus-layout">${execCard(g,0,true)}${card?`<div class="exec-focus-commitments single">${card}</div>`:`<div class="exec-focus-empty">تعهد ماهانه‌ای ثبت نشده است. جمع آورده‌شده کارت مناطق دارای تعهد ماهانه: ${fmt(g.actualDone)}</div>`}</div>`;
  }else $('execs').innerHTML=executives.map((g,i)=>execCard(g,i,false)).join('')||'<p class="small">برای این فیلتر، مدیر اجرایی قابل نمایش نیست.</p>';
- $('regions').innerHTML=shown.map((d,i)=>{const p=d.contracts/d.target*100,accent=p>=60?'#16d5a0':p>=45?'#5c9cff':p>=35?'#ffc766':'#ff7388';return `<article class="region" style="--accent:${accent}"><div class="regionhead"><div class="rank">${fmt(i+1)}</div><div class="identity"><h3>${safe(d.name)}</h3><p>مدیر اجرایی: ${safe(d.exec)}</p></div><div class="mini ach"><label>پیشرفت سالانه</label><strong>${pct(p)}</strong><small>${fmt(d.contracts)} از هدف ${fmt(d.target)}</small></div><div class="mini"><label>قرارداد نهایی‌شده</label><strong>${fmt(d.contracts)}</strong><small>ستادی ${fmt(d.hq)} · فرانچایز ${fmt(d.fr)}</small></div><div class="mini"><label>مانده هدف قراردادی سال</label><strong>${fmt(d.remaining)}</strong><small>قرارداد باقی‌مانده</small></div><div class="mini"><label>فرانچایز در حال تکمیل مدارک</label><strong>${fmt(d.completing)}</strong><small>خارج از تحقق قطعی</small></div></div>${commitmentsHTML(d)}</article>`}).join('')||'<p class="small">موردی با این فیلتر پیدا نشد.</p>';
+ $('regions').innerHTML=shown.map((d,i)=>{const p=d.contracts/d.target*100,accent=p>=60?'#16d5a0':p>=45?'#5c9cff':p>=35?'#ffc766':'#ff7388';return `<article class="region" style="--accent:${accent}"><div class="regionhead"><div class="rank">${fmt(i+1)}</div><div class="identity"><h3>${safe(d.name)}</h3><p>مدیر اجرایی: ${safe(d.exec)}</p><button class="contract-link" type="button" onclick="showContracts('region',decodeURIComponent('${encodeURIComponent(d.name)}'))">مشاهده نام قراردادها</button></div><div class="mini ach"><label>پیشرفت سالانه</label><strong>${pct(p)}</strong><small>${fmt(d.contracts)} از هدف ${fmt(d.target)}</small></div><div class="mini"><label>قرارداد نهایی‌شده</label><strong>${fmt(d.contracts)}</strong><small>ستادی ${fmt(d.hq)} · فرانچایز ${fmt(d.fr)}</small></div><div class="mini"><label>مانده هدف قراردادی سال</label><strong>${fmt(d.remaining)}</strong><small>قرارداد باقی‌مانده</small></div><div class="mini"><label>فرانچایز در حال تکمیل مدارک</label><strong>${fmt(d.completing)}</strong><small>خارج از تحقق قطعی</small></div></div>${commitmentsHTML(d)}</article>`}).join('')||'<p class="small">موردی با این فیلتر پیدا نشد.</p>';
  const warns=[];
 
  if(BASELINE_SNAPSHOT)ALL.forEach(d=>{const h=historicProgress(d);if(h===null)warns.push(safe(d.name)+': در تاریخچه مبنای جلسه موجود نیست');else if(h<0)warns.push(safe(d.name)+': تغییر خالص قرارداد قطعی منفی است؛ برگشت یا اصلاح اطلاعات بررسی شود')});
@@ -358,6 +440,6 @@ async function refresh(manual=false){
   finally{b.disabled=false;b.textContent='↻ بروزرسانی فوری'}
 }
 function openWorkflow(){window.open(WORKFLOW_URL,'_blank','noopener,noreferrer')}
-async function startup(){try{const c=await getJSON('commitment_config.json');CONFIG={...CONFIG,...c}}catch(e){}try{const h=await getJSON('history.json');let s=h.snapshots||[];LATEST_HISTORY=s;const last=s.at(-1),prev=s.at(-2);$('historyInfo').textContent=last?`${fmt(s.length)} نسخه تغییرات ذخیره شده · آخرین تغییر: ${stamp(last.capturedAt)}${prev?' · نسخه قبل: '+stamp(prev.capturedAt):''}`:'هنوز نسخه تاریخی ثبت نشده است.'}catch(e){LATEST_HISTORY=[];$('historyInfo').textContent='فایل تاریخچه در دسترس نیست؛ محاسبه عملکرد واقعی به تاریخچه نیاز دارد.'}populateBaselines();await refresh(false)}
-startup();setInterval(()=>refresh(false),60*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(false)});
+async function startup(){try{const c=await getJSON('commitment_config.json');CONFIG={...CONFIG,...c}}catch(e){}try{const h=await getJSON('history.json');let s=h.snapshots||[];LATEST_HISTORY=s;const last=s.at(-1),prev=s.at(-2);$('historyInfo').textContent=last?`${fmt(s.length)} نسخه تغییرات ذخیره شده · آخرین تغییر: ${stamp(last.capturedAt)}${prev?' · نسخه قبل: '+stamp(prev.capturedAt):''}`:'هنوز نسخه تاریخی ثبت نشده است.'}catch(e){LATEST_HISTORY=[];$('historyInfo').textContent='فایل تاریخچه در دسترس نیست؛ محاسبه عملکرد واقعی به تاریخچه نیاز دارد.'}populateBaselines();await Promise.all([refresh(false),loadContracts(false)])}
+startup();setInterval(()=>{refresh(false);loadContracts(false)},60*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh(false);loadContracts(false)}});
 </script></body></html>
