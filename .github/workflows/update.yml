@@ -1,8 +1,8 @@
-name: Update Daily Market commitments
+name: Update Daily Market dashboard and contracts
 on:
   workflow_dispatch:
   schedule:
-    - cron: '7 * * * *'
+    - cron: '*/15 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -18,14 +18,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Read and validate published Google Sheet
+      - name: Update annual targets and monthly commitments (Sheet 1)
         run: python update_data.py
-      - name: Commit fresh data and history
+      - name: Update named contracts (Sheet 2)
+        id: contracts
+        continue-on-error: true
+        env:
+          CONTRACTS_CSV_URL: ${{ vars.CONTRACTS_CSV_URL }}
+        run: python update_contracts.py
+      - name: Warn if contract feed is inaccessible
+        if: steps.contracts.outcome != 'success'
+        run: echo '::warning::Contracts sheet was not refreshed; last contracts.json is retained. Publish sheet 2 to web as CSV and configure contracts_source.json or CONTRACTS_CSV_URL.'
+      - name: Commit refreshed data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json history.json
+          git add data.json history.json contracts.json
           if ! git diff --cached --quiet; then
-            git commit -m "Sync Daily Market commitments"
+            git commit -m "Sync Daily Market targets and named contracts"
             git push
           fi
