@@ -1,8 +1,8 @@
 {
   "success": true,
   "source": "Google Sheets published CSV",
-  "updatedAt": "2026-12-11T20:45:14+00:00",
-  "signature": "ef912871cbbce41fba049f3f41f8d44cfac85d940cd19a6e5966843bfcefc45d",
+  "updatedAt": "2026-12-12T11:39:57+00:00",
+  "signature": "fe0bf6e81d16ae649137e06bdb4c5982e2ca35d4d60d15baee8b11e69862ae1e",
   "data": [
     {
       "name": "اتحاد مصطفی",
@@ -30,7 +30,7 @@
       "weeklyCommit": 3,
       "monthlyCommit": 10,
       "weeklyPlannedRemaining": 7,
-      "monthlyPlannedRemaining": 0
+      "monthlyPlannedRemaining": 1
     },
     {
       "name": "بهادری مرتضی",
@@ -110,7 +110,7 @@
       "fr": 8,
       "contracts": 23,
       "remaining": 22,
-      "completing": 3,
+      "completing": 4,
       "weeklyCommit": 4,
       "monthlyCommit": 14,
       "weeklyPlannedRemaining": 20,
@@ -334,7 +334,7 @@
       "fr": 5,
       "contracts": 13,
       "remaining": 29,
-      "completing": 7,
+      "completing": 6,
       "weeklyCommit": 3,
       "monthlyCommit": 15,
       "weeklyPlannedRemaining": 26,
@@ -355,5 +355,5 @@
       "monthlyPlannedRemaining": null
     }
   ],
-  "changedAt": "2026-12-09T20:43:22+00:00"
+  "changedAt": "2026-12-12T11:39:57+00:00"
 }
