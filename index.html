@@ -181,13 +181,13 @@ function promiseHTML(d,p){
   const reached=!unknown&&e.delta===0;
   const statusClass=unknown?'neutral':reached?'positive':e.expired?'negative':'neutral';
   const statusText=unknown?'مبنای تعهد ناقص':reached?'تعهد محقق‌شده':e.expired?'موعد گذشته':'در حال پیگیری';
-  const summary=unknown?'برای محاسبه قرارداد آورده‌شده و مانده تعهد، ستون O تکمیل شود':reached?'تعهد ماهانه محقق شده':`${fmt(e.delta)} قرارداد مانده از تعهد ماه`;
+  const summary=unknown?'مانده تعهد ماه با فرض صفر نمایش داده شده؛ برای محاسبه قرارداد آورده‌شده، ستون O تکمیل شود':reached?'تعهد ماهانه محقق شده':`${fmt(e.delta)} قرارداد مانده از تعهد ماه`;
   return `<section class="promise2 month">
     <div class="promise2-head"><span class="promise2-kicker">تعهد تا پایان ماه</span><span class="promise2-state ${statusClass}">${statusText}</span></div>
     <div class="promise2-metrics month-grid">
       <div class="promise2-cardstat info"><div class="label">تعهد ماه</div><div class="value">${fmt(e.c)}</div></div>
       <div class="promise2-cardstat positive"><div class="label">قرارداد آورده‌شده</div><div class="value">${done===null?'—':fmt(done)}</div></div>
-      <div class="promise2-cardstat month-gap"><div class="label">مانده از تعهد ماه</div><div class="value">${e.delta===null?'—':fmt(e.delta)}</div></div>
+      <div class="promise2-cardstat month-gap"><div class="label">مانده از تعهد ماه</div><div class="value">${fmt(e.delta??0)}</div></div>
       <div class="promise2-cardstat target-remaining"><div class="label">مانده از هدف کل</div><div class="value">${fmt(d.remaining)}</div></div>
     </div>
     <div class="promise2-summary"><div class="main">${summary}</div><div class="sub">${e.due?'سررسید: '+safe(e.due):'موعد در تنظیمات ثبت نشده'}</div></div>
@@ -200,16 +200,16 @@ function executiveCommitmentCard(g,p){
   if(p!=='monthly'||!g.monthlyAssigned)return '';
   const incomplete=g.monthlyUnknown>0;
   const done=incomplete?null:g.monthlyDone;
-  const gap=incomplete?null:Math.max(0,g.monthlyCommit-done);
+  const gap=g.monthlyGap;
   const rate=done===null?0:g.monthlyCommit>0?Math.min(100,Math.max(0,100*done/g.monthlyCommit)):100;
   return `<section class="promise2 month"><div class="promise2-head"><span class="promise2-kicker">تعهد ماهانه مدیر اجرایی</span><span class="promise2-state">${fmt(g.monthlyAssigned)} منطقه دارای تعهد</span></div>
   <div class="exec-focus-metrics">
     <div class="exec-focus-metric"><label>مجموع تعهد ماه</label><strong>${fmt(g.monthlyCommit)}</strong></div>
     <div class="exec-focus-metric done"><label>قرارداد آورده‌شده</label><strong>${done===null?'—':fmt(done)}</strong></div>
-    <div class="exec-focus-metric remaining-month"><label>مانده از تعهد ماه</label><strong>${gap===null?'—':fmt(gap)}</strong></div>
+    <div class="exec-focus-metric remaining-month"><label>مانده از تعهد ماه</label><strong>${fmt(gap)}</strong></div>
     <div class="exec-focus-metric remaining-year"><label>مانده از هدف کل</label><strong>${fmt(g.remaining)}</strong></div>
   </div>
-  <div class="exec-focus-meta">${incomplete?'مبنای تعهد بعضی مناطق ناقص است؛ ستون O بررسی شود':'قراردادهای آورده‌شده فقط برای مناطق دارای تعهد ماهانه محاسبه شده‌اند.'}</div>
+  <div class="exec-focus-meta">${incomplete?'مانده نامشخص هر منطقه صفر منظور شده؛ قرارداد آورده‌شده همچنان نیاز به ستون O دارد':'قراردادهای آورده‌شده فقط برای مناطق دارای تعهد ماهانه محاسبه شده‌اند.'}</div>
   <div class="exec-focus-progress"><i style="width:${rate}%"></i></div></section>`;
 }
 function render(){
@@ -222,18 +222,18 @@ function render(){
  $('regionCount').textContent=fmt(shown.length)+' کارت از '+fmt(grouped.length)+' منطقه';
  $('count').textContent=fmt(shown.length)+' کارت';
  const total=shown.reduce((a,d)=>{['target','contracts','remaining','hq','fr','completing'].forEach(k=>a[k]+=d[k]||0);return a},{target:0,contracts:0,remaining:0,hq:0,fr:0,completing:0});
- let monthlyCommit=0, monthlyDone=0, monthlyAssigned=0, monthlyUnknown=0;
+ let monthlyCommit=0, monthlyDone=0, monthlyAssigned=0, monthlyUnknown=0, monthlyGapTotal=0;
  // Top commitment KPI is based on the visible regions after filters.
  shown.forEach(d=>{
    const rows=d.subregions||[d];
-   rows.forEach(item=>{const e=evaluation(item,'monthly');if(!e.assigned)return;monthlyAssigned++;monthlyCommit+=e.c;if(e.progress===null)monthlyUnknown++;else monthlyDone+=Math.max(0,e.progress)});
+   rows.forEach(item=>{const e=evaluation(item,'monthly');if(!e.assigned)return;monthlyAssigned++;monthlyCommit+=e.c;monthlyGapTotal+=e.delta??0;if(e.progress===null)monthlyUnknown++;else monthlyDone+=Math.max(0,e.progress)});
  });
- const monthlyGap=monthlyUnknown?'—':monthlyAssigned?fmt(Math.max(0,monthlyCommit-monthlyDone)):'—';
+ const monthlyGap=fmt(monthlyGapTotal);
  const stats=[
  ['تحقق قطعی سال',pct(total.target?100*total.contracts/total.target:0),`${fmt(total.contracts)} از ${fmt(total.target)}`,'#20d69f'],
  ['قرارداد قطعی',fmt(total.contracts),`ستادی ${fmt(total.hq)} · فرانچایز ${fmt(total.fr)}`,'#509aff'],
  ['مانده از هدف کل',fmt(total.remaining),'قرارداد تا تحقق هدف سالانه','#ff7088'],
- ['مانده از تعهد ماه',monthlyGap,monthlyUnknown?'مبنای بعضی تعهدها ناقص است':`${fmt(monthlyAssigned)} منطقه دارای تعهد ماهانه`,'#ffc66a'],
+ ['مانده از تعهد ماه',monthlyGap,monthlyUnknown?`${fmt(monthlyUnknown)} منطقه با مانده نامشخص، صفر منظور شده`:`${fmt(monthlyAssigned)} منطقه دارای تعهد ماهانه`,'#ffc66a'],
  ['فرانچایز در تکمیل',fmt(total.completing),'در تحقق قطعی محاسبه نمی‌شود','#ac94fa'],
  ['تعداد مناطق',fmt(grouped.length),`${fmt(shown.length)} کارت قابل نمایش`,'#58cfdb']
  ];
@@ -241,15 +241,15 @@ function render(){
  const baseForExec=executive?ALL.filter(d=>d.exec===executive):ALL.filter(d=>(!search||(d.name+' '+d.exec).toLowerCase().includes(search)));
  const execMap=new Map();
  baseForExec.forEach(d=>{
-   let g=execMap.get(d.exec)||{name:d.exec,target:0,contracts:0,remaining:0,regions:0,completing:0,monthlyCommit:0,monthlyAssigned:0,monthlyDone:0,monthlyUnknown:0};
+   let g=execMap.get(d.exec)||{name:d.exec,target:0,contracts:0,remaining:0,regions:0,completing:0,monthlyCommit:0,monthlyAssigned:0,monthlyDone:0,monthlyUnknown:0,monthlyGap:0};
    ['target','contracts','remaining','completing'].forEach(k=>g[k]+=d[k]||0);
    g.regions++;
    const em=evaluation(d,'monthly');
-   if(em.assigned){g.monthlyAssigned++;g.monthlyCommit+=em.c;if(em.progress===null)g.monthlyUnknown++;else g.monthlyDone+=Math.max(0,em.progress)}
+   if(em.assigned){g.monthlyAssigned++;g.monthlyCommit+=em.c;g.monthlyGap+=em.delta??0;if(em.progress===null)g.monthlyUnknown++;else g.monthlyDone+=Math.max(0,em.progress)}
    execMap.set(d.exec,g);
  });
  const executives=[...execMap.values()].sort((a,b)=>b.contracts/b.target-a.contracts/a.target);
- const execCard=(g,i,selected)=>`<div class="exec"><div class="exechead"><span class="pill">${selected?'مدیر منتخب':'رتبه '+fmt(i+1)}</span><span class="small">${fmt(g.regions)} منطقه</span></div><h3>${safe(g.name)}</h3><div class="exval">${pct(g.contracts/g.target*100)}</div><div class="progress"><div style="width:${Math.min(100,g.contracts/g.target*100)}%"></div></div><div class="small">${fmt(g.contracts)} قرارداد از ${fmt(g.target)} هدف</div><div class="execbottom"><span>مانده هدف <b>${fmt(g.remaining)}</b></span><span>در تکمیل <b>${fmt(g.completing)}</b></span></div>${selected?'':g.monthlyAssigned?`<div class="execcommit"><div class="row"><span class="lbl">تعهد ماه</span><span class="nums"><b>${fmt(g.monthlyCommit)}</b> | آورده‌شده <b class="done">${g.monthlyUnknown?'—':fmt(g.monthlyDone)}</b></span></div><div class="row"><span class="lbl">مانده از تعهد ماه</span><span class="nums"><b>${g.monthlyUnknown?'—':fmt(Math.max(0,g.monthlyCommit-g.monthlyDone))}</b></span></div></div>`:''}</div>`;
+ const execCard=(g,i,selected)=>`<div class="exec"><div class="exechead"><span class="pill">${selected?'مدیر منتخب':'رتبه '+fmt(i+1)}</span><span class="small">${fmt(g.regions)} منطقه</span></div><h3>${safe(g.name)}</h3><div class="exval">${pct(g.contracts/g.target*100)}</div><div class="progress"><div style="width:${Math.min(100,g.contracts/g.target*100)}%"></div></div><div class="small">${fmt(g.contracts)} قرارداد از ${fmt(g.target)} هدف</div><div class="execbottom"><span>مانده هدف <b>${fmt(g.remaining)}</b></span><span>در تکمیل <b>${fmt(g.completing)}</b></span></div>${selected?'':g.monthlyAssigned?`<div class="execcommit"><div class="row"><span class="lbl">تعهد ماه</span><span class="nums"><b>${fmt(g.monthlyCommit)}</b> | آورده‌شده <b class="done">${g.monthlyUnknown?'—':fmt(g.monthlyDone)}</b></span></div><div class="row"><span class="lbl">مانده از تعهد ماه</span><span class="nums"><b>${fmt(g.monthlyGap)}</b></span></div></div>`:''}</div>`;
  $('execs').classList.toggle('filtered',Boolean(executive));
  if(executive&&executives.length){
    const g=executives[0], card=executiveCommitmentCard(g,'monthly');
