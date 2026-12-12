@@ -295,6 +295,8 @@ function executiveCommitmentCard(g,p){
 // Public link requires Google Sheets: Share -> General access -> Anyone with the link -> Viewer.
 const CONTRACT_SHEET_ID='14Lt1ZKK3aoNSfrsi-FzKbLVEQzOp5nzzc5KFf_mILBU';
 const CONTRACT_GID='639599202';
+const CONTRACT_PUBLISHED_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQb-14w0moHzpHPQfsrZ8doUrIfJMmw2019w6YSLvGOaJjQYxxHW7xG5U-HMQHEu6J-elWNNoVu14Fp/pub?gid=639599202&single=true&output=csv';
+const CONTRACT_PUBLISHED_GVIZ='https://docs.google.com/spreadsheets/d/e/2PACX-1vQb-14w0moHzpHPQfsrZ8doUrIfJMmw2019w6YSLvGOaJjQYxxHW7xG5U-HMQHEu6J-elWNNoVu14Fp/gviz/tq?gid=639599202';
 const contractKey=s=>clean(s).replace(/[\u200c\u200f\u200e\u0640\-–—_.,،؛\s]/g,'').toLowerCase();
 function parseContractRecords(rows){
   const normalized=rows.map(r=>Array.isArray(r)?r.map(x=>clean(x)):[]);
@@ -303,6 +305,34 @@ function parseContractRecords(rows){
   const data=normalized.slice(heading+1).filter(r=>r[0]&&r[2]&&contractKey(r[0])!==contractKey('جمع کل')).map(r=>({manager:r[0],month:String(r[1]||''),contract:r[2]}));
   if(data.length===0)throw Error('در شیت قراردادها ردیفی پیدا نشد');
   return data;
+}
+async function contractsViaPublishedCSV(){
+  const res=await fetch(CONTRACT_PUBLISHED_CSV+'&_='+Date.now(),{cache:'no-store'});
+  if(!res.ok)throw Error('HTTP '+res.status);
+  const body=await res.text();
+  if(/^\s*<!doctype html|^\s*<html/i.test(body))throw Error('به جای CSV صفحه HTML بازگشت');
+  return parseContractRecords(parseCSV(body));
+}
+function contractsViaPublishedGviz(){
+  return new Promise((resolve,reject)=>{
+    const cb='dmPublishedContracts_'+Math.random().toString(36).slice(2);
+    const script=document.createElement('script');let finished=false;
+    const timeout=setTimeout(()=>done(new Error('مهلت پاسخ شیت منتشرشده تمام شد')),12000);
+    function done(err,data){if(finished)return;finished=true;clearTimeout(timeout);script.remove();try{delete window[cb]}catch(e){}err?reject(err):resolve(data)}
+    window[cb]=(res)=>{
+      try{
+        if(res.status!=='ok')throw Error('گوگل داده منتشرشده را برنگرداند');
+        const table=res.table||{};
+        let rows=(table.rows||[]).map(r=>(r.c||[]).map(c=>c?.f??c?.v??''));
+        const cols=(table.cols||[]).map(c=>c.label||'');
+        if(cols.some(Boolean))rows.unshift(cols);
+        done(null,parseContractRecords(rows));
+      }catch(e){done(e)}
+    };
+    script.onerror=()=>done(new Error('خواندن شیت منتشرشده در مرورگر ناموفق بود'));
+    script.src=CONTRACT_PUBLISHED_GVIZ+'&headers=0&tqx='+encodeURIComponent('out:json;responseHandler:'+cb)+'&_='+Date.now();
+    document.head.appendChild(script);
+  });
 }
 function contractsViaGviz(){
   return new Promise((resolve,reject)=>{
@@ -328,18 +358,22 @@ async function loadContracts(manual=false){
   const state=$('contractFeedStatus');if(!state)return;
   state.textContent='در حال دریافت اطلاعات جدید...';state.classList.remove('warn');
   const errors=[];let loaded=false;
-  // Prefer browser-direct Google only when public access is available.
-  try{
-    const items=normalizedContractRows(await contractsViaGviz());
-    if(!items.length)throw Error('جدول قراردادها خالی است');
-    CONTRACT_ROWS=items;CONTRACT_FEED='زنده از شیت دوم';CONTRACT_UPDATED=new Date().toISOString();CONTRACT_IS_LIVE=true;loaded=true;
-  }catch(e){errors.push('گوگل‌شیت: '+e.message)}
+  // Refresh from the published second tab directly, without running GitHub Actions.
+  // The published CSV is the canonical on-demand read; GitHub remains the scheduled fallback.
+  for(const [name,get] of [['CSV منتشرشده',contractsViaPublishedCSV],['Visualization منتشرشده',contractsViaPublishedGviz]]){
+    if(loaded)break;
+    try{
+      const items=normalizedContractRows(await get());
+      if(!items.length)throw Error('جدول قراردادها خالی است');
+      CONTRACT_ROWS=items;CONTRACT_FEED='تازه‌خوانی مستقیم شیت دوم';CONTRACT_UPDATED=new Date().toISOString();CONTRACT_IS_LIVE=true;loaded=true;
+    }catch(e){errors.push(name+': '+e.message)}
+  }
   if(!loaded){
     try{
       const payload=await getJSON('contracts.json');
       if(!payload.success||!Array.isArray(payload.records))throw Error('contracts.json نامعتبر است');
       CONTRACT_ROWS=normalizedContractRows(payload.records);
-      CONTRACT_FEED='آخرین نسخه همگام‌سازی‌شده GitHub';CONTRACT_UPDATED=payload.updatedAt||'';CONTRACT_IS_LIVE=false;loaded=true;
+      CONTRACT_FEED=manual?'خواندن مستقیم ناموفق؛ آخرین نسخه GitHub':'آخرین نسخه همگام‌سازی‌شده GitHub';CONTRACT_UPDATED=payload.updatedAt||'';CONTRACT_IS_LIVE=false;loaded=true;
     }catch(e){errors.push('GitHub: '+e.message)}
   }
   if(!loaded){
