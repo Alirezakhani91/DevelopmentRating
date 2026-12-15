@@ -1,9 +1,9 @@
 {
   "success": true,
   "source": "Google Sheets contracts tab CSV",
-  "updatedAt": "2026-12-14T23:35:13+00:00",
-  "changedAt": "2026-12-14T23:35:13+00:00",
-  "signature": "4aa898c48ce97052a394f2649ba24b8cb77ee7919d34cf2844d81a31b9251598",
+  "updatedAt": "2026-12-15T17:03:14+00:00",
+  "changedAt": "2026-12-15T17:03:14+00:00",
+  "signature": "9be6bb5f37458fe064c4b549a54d6b107c17e9327b4626feb7aa7ee4f7c73502",
   "records": [
     {
       "manager": "اتحاد مصطفی",
@@ -173,6 +173,16 @@
     {
       "manager": "عابد مجتبی",
       "month": "140509",
+      "contract": "فرانچایز کازرون دیوان"
+    },
+    {
+      "manager": "عابد مجتبی",
+      "month": "140509",
+      "contract": "فرانچایز کازرون طالقانی"
+    },
+    {
+      "manager": "عابد مجتبی",
+      "month": "140509",
       "contract": "شیراز شاه قلی بیگی"
     },
     {
@@ -224,6 +234,11 @@
       "manager": "مرزبان یزدان",
       "month": "140509",
       "contract": "فرانچایز کرمانشاه ارشاد"
+    },
+    {
+      "manager": "مرزبان یزدان",
+      "month": "140509",
+      "contract": "فرانچایز کرمانشاه مسکن مهر"
     },
     {
       "manager": "منجزی وند رضا",
