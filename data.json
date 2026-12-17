@@ -1,8 +1,8 @@
 {
   "success": true,
   "source": "Google Sheets published CSV",
-  "updatedAt": "2026-12-17T00:53:52+00:00",
-  "signature": "62ad4c3f448d127cf1a35ca4b336e9547a48913a5af2e2a36bce8ce820f5b0a7",
+  "updatedAt": "2026-12-17T07:10:46+00:00",
+  "signature": "3d5c8e3b23b169cff037a9944f34a9f9e2e259b44ad0951007b719c3c5708a71",
   "data": [
     {
       "name": "اتحاد مصطفی",
@@ -12,7 +12,7 @@
       "fr": 5,
       "contracts": 25,
       "remaining": 7,
-      "completing": 1,
+      "completing": 2,
       "weeklyCommit": 1,
       "monthlyCommit": null,
       "weeklyPlannedRemaining": 7,
@@ -54,7 +54,7 @@
       "fr": 12,
       "contracts": 14,
       "remaining": 10,
-      "completing": 4,
+      "completing": 5,
       "weeklyCommit": 4,
       "monthlyCommit": 5,
       "weeklyPlannedRemaining": 6,
@@ -68,7 +68,7 @@
       "fr": 12,
       "contracts": 18,
       "remaining": 11,
-      "completing": 18,
+      "completing": 20,
       "weeklyCommit": 2,
       "monthlyCommit": 5,
       "weeklyPlannedRemaining": 12,
@@ -82,7 +82,7 @@
       "fr": 5,
       "contracts": 17,
       "remaining": 13,
-      "completing": 5,
+      "completing": 7,
       "weeklyCommit": null,
       "monthlyCommit": 6,
       "weeklyPlannedRemaining": null,
@@ -138,7 +138,7 @@
       "fr": 1,
       "contracts": 13,
       "remaining": 11,
-      "completing": 3,
+      "completing": 5,
       "weeklyCommit": 3,
       "monthlyCommit": 10,
       "weeklyPlannedRemaining": 11,
@@ -166,7 +166,7 @@
       "fr": 6,
       "contracts": 15,
       "remaining": 13,
-      "completing": 3,
+      "completing": 4,
       "weeklyCommit": 2,
       "monthlyCommit": 6,
       "weeklyPlannedRemaining": 14,
@@ -194,7 +194,7 @@
       "fr": 12,
       "contracts": 20,
       "remaining": 15,
-      "completing": 7,
+      "completing": 8,
       "weeklyCommit": 2,
       "monthlyCommit": 15,
       "weeklyPlannedRemaining": 18,
@@ -292,7 +292,7 @@
       "fr": 5,
       "contracts": 11,
       "remaining": 19,
-      "completing": 7,
+      "completing": 8,
       "weeklyCommit": 2,
       "monthlyCommit": 10,
       "weeklyPlannedRemaining": 17,
@@ -334,7 +334,7 @@
       "fr": 5,
       "contracts": 14,
       "remaining": 28,
-      "completing": 7,
+      "completing": 8,
       "weeklyCommit": 3,
       "monthlyCommit": 15,
       "weeklyPlannedRemaining": 26,
@@ -355,5 +355,5 @@
       "monthlyPlannedRemaining": null
     }
   ],
-  "changedAt": "2026-12-16T18:53:33+00:00"
+  "changedAt": "2026-12-17T07:10:46+00:00"
 }
