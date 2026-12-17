@@ -1,10 +1,20 @@
 {
   "success": true,
   "source": "Google Sheets contracts tab CSV",
-  "updatedAt": "2026-12-17T14:29:47+00:00",
-  "changedAt": "2026-12-16T18:53:35+00:00",
-  "signature": "d965457d3832b9c7010f49a5d3bfa0f5d011a596f375f09b55c4ca0c844e1a30",
+  "updatedAt": "2026-12-17T19:17:25+00:00",
+  "changedAt": "2026-12-17T19:17:25+00:00",
+  "signature": "0405c2f0bf7e7a5daf29ebc73c021677ce6f3f7eedd585728d17844707ce72de",
   "records": [
+    {
+      "manager": "اتحاد مصطفی",
+      "month": "140509",
+      "contract": "سیرجان هجرت"
+    },
+    {
+      "manager": "اتحاد مصطفی",
+      "month": "140509",
+      "contract": "کرمان مصطفی‌خمینی"
+    },
     {
       "manager": "اتحاد مصطفی",
       "month": "140509",
