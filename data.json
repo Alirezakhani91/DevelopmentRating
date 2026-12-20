@@ -1,8 +1,8 @@
 {
   "success": true,
   "source": "Google Sheets published CSV",
-  "updatedAt": "2026-12-20T00:53:25+00:00",
-  "signature": "388035799f07ca179764a16c62c6f67085bc6a4505da6a26ef955982e2b4fff7",
+  "updatedAt": "2026-12-20T06:12:31+00:00",
+  "signature": "ff6c66960db89e0bdc15baea42f623adbda11cdbd84620470248eef416d449cd",
   "data": [
     {
       "name": "اتحاد مصطفی",
@@ -12,7 +12,7 @@
       "fr": 5,
       "contracts": 25,
       "remaining": 7,
-      "completing": 2,
+      "completing": 3,
       "weeklyCommit": 1,
       "monthlyCommit": null,
       "weeklyPlannedRemaining": 7,
@@ -82,7 +82,7 @@
       "fr": 5,
       "contracts": 17,
       "remaining": 13,
-      "completing": 7,
+      "completing": 9,
       "weeklyCommit": null,
       "monthlyCommit": 6,
       "weeklyPlannedRemaining": null,
@@ -110,7 +110,7 @@
       "fr": 8,
       "contracts": 24,
       "remaining": 21,
-      "completing": 4,
+      "completing": 5,
       "weeklyCommit": 4,
       "monthlyCommit": 14,
       "weeklyPlannedRemaining": 20,
@@ -138,7 +138,7 @@
       "fr": 1,
       "contracts": 13,
       "remaining": 11,
-      "completing": 5,
+      "completing": 7,
       "weeklyCommit": 3,
       "monthlyCommit": 10,
       "weeklyPlannedRemaining": 11,
@@ -236,7 +236,7 @@
       "fr": 6,
       "contracts": 14,
       "remaining": 15,
-      "completing": 9,
+      "completing": 10,
       "weeklyCommit": 3,
       "monthlyCommit": 7,
       "weeklyPlannedRemaining": 14,
@@ -292,7 +292,7 @@
       "fr": 5,
       "contracts": 11,
       "remaining": 19,
-      "completing": 8,
+      "completing": 10,
       "weeklyCommit": 2,
       "monthlyCommit": 10,
       "weeklyPlannedRemaining": 17,
@@ -348,12 +348,12 @@
       "fr": 1,
       "contracts": 5,
       "remaining": 10,
-      "completing": 2,
+      "completing": 3,
       "weeklyCommit": 4,
       "monthlyCommit": null,
       "weeklyPlannedRemaining": 7,
       "monthlyPlannedRemaining": null
     }
   ],
-  "changedAt": "2026-12-19T14:45:31+00:00"
+  "changedAt": "2026-12-20T06:12:31+00:00"
 }
