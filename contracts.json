@@ -1,9 +1,9 @@
 {
   "success": true,
   "source": "Google Sheets contracts tab CSV",
-  "updatedAt": "2026-12-20T06:12:32+00:00",
-  "changedAt": "2026-12-19T14:45:31+00:00",
-  "signature": "2362a34772f94b51c6b9589ba4d8c83db9b3dbd4a54aad2faea94b03f0765dd6",
+  "updatedAt": "2026-12-20T12:41:20+00:00",
+  "changedAt": "2026-12-20T12:41:20+00:00",
+  "signature": "e1682f09e0db58bfc04a1d17ac7b0565373c3febf1bbbd143c6382c0a014a6af",
   "records": [
     {
       "manager": "اتحاد مصطفی",
@@ -164,6 +164,11 @@
       "manager": "دشت افکن مهدی",
       "month": "140509",
       "contract": "بهارستان صالحیه 30متری"
+    },
+    {
+      "manager": "دشت افکن مهدی",
+      "month": "140509",
+      "contract": "رباط کریم ترکاشوند"
     },
     {
       "manager": "سلمان زاده کیوان",
@@ -329,6 +334,11 @@
       "manager": "یزد",
       "month": "140509",
       "contract": "فرانچایز اشکذر باغات"
+    },
+    {
+      "manager": "یزد",
+      "month": "140509",
+      "contract": "یزد آذر یزدی"
     }
   ]
 }
