@@ -1,8 +1,8 @@
 {
   "success": true,
   "source": "Google Sheets published CSV",
-  "updatedAt": "2026-12-21T05:24:55+00:00",
-  "signature": "d41da3720aefb82489bb63fdd731eb3f898e3b0dee59201b6e47cb82bbf248be",
+  "updatedAt": "2026-12-21T13:30:06+00:00",
+  "signature": "ff6dbd2c1a696e8d14b46d3ac98fa00273d5f6b922f0974c3850d8125be0e996",
   "data": [
     {
       "name": "اتحاد مصطفی",
@@ -162,10 +162,10 @@
       "name": "علی محمدی ساسان",
       "exec": "محسنی مجید",
       "target": 28,
-      "hq": 9,
+      "hq": 10,
       "fr": 6,
-      "contracts": 15,
-      "remaining": 13,
+      "contracts": 16,
+      "remaining": 12,
       "completing": 4,
       "weeklyCommit": 2,
       "monthlyCommit": 6,
@@ -190,10 +190,10 @@
       "name": "عابد مجتبی",
       "exec": "حسینی نسب عماد",
       "target": 35,
-      "hq": 8,
+      "hq": 9,
       "fr": 12,
-      "contracts": 20,
-      "remaining": 15,
+      "contracts": 21,
+      "remaining": 14,
       "completing": 8,
       "weeklyCommit": 2,
       "monthlyCommit": 15,
@@ -204,10 +204,10 @@
       "name": "سلمان زاده کیوان",
       "exec": "نوری فرید",
       "target": 52,
-      "hq": 21,
+      "hq": 22,
       "fr": 6,
-      "contracts": 27,
-      "remaining": 25,
+      "contracts": 28,
+      "remaining": 24,
       "completing": 3,
       "weeklyCommit": 3,
       "monthlyCommit": 9,
@@ -222,7 +222,7 @@
       "fr": 5,
       "contracts": 25,
       "remaining": 20,
-      "completing": 4,
+      "completing": 3,
       "weeklyCommit": 3,
       "monthlyCommit": 8,
       "weeklyPlannedRemaining": 23,
@@ -355,5 +355,5 @@
       "monthlyPlannedRemaining": null
     }
   ],
-  "changedAt": "2026-12-21T05:24:55+00:00"
+  "changedAt": "2026-12-21T13:30:06+00:00"
 }

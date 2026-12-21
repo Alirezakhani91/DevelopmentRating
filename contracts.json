@@ -1,9 +1,9 @@
 {
   "success": true,
   "source": "Google Sheets contracts tab CSV",
-  "updatedAt": "2026-12-21T05:24:57+00:00",
-  "changedAt": "2026-12-21T05:24:57+00:00",
-  "signature": "3c203a400762fdf7a47cee2e6a48dde91e44cefb767afa4b33585a80839c2333",
+  "updatedAt": "2026-12-21T13:30:08+00:00",
+  "changedAt": "2026-12-21T13:30:08+00:00",
+  "signature": "7951a27daed4c33d1dadf6c1297237f5417241513c45dffa26fe679d030a1d2c",
   "records": [
     {
       "manager": "اتحاد مصطفی",
@@ -206,6 +206,11 @@
       "contract": "قزوین نوروزیان"
     },
     {
+      "manager": "سلمان زاده کیوان",
+      "month": "140509",
+      "contract": "ملارد صفادشت امید"
+    },
+    {
       "manager": "صادقی سعید",
       "month": "140509",
       "contract": "فرانچایز خوی شیخ نوایی"
@@ -241,6 +246,11 @@
       "contract": "شیراز شاه قلی بیگی"
     },
     {
+      "manager": "عابد مجتبی",
+      "month": "140509",
+      "contract": "بوشهر جمهوری"
+    },
+    {
       "manager": "علی محمدی ساسان",
       "month": "140509",
       "contract": "فرانچایز باوی شیبان"
@@ -254,6 +264,11 @@
       "manager": "علی محمدی ساسان",
       "month": "140509",
       "contract": "مسجدسلیمان دره اشکفت"
+    },
+    {
+      "manager": "علی محمدی ساسان",
+      "month": "140509",
+      "contract": "اهواز اراضی پادادشهر"
     },
     {
       "manager": "فارسی علی",
