@@ -1,10 +1,15 @@
 {
   "success": true,
   "source": "Google Sheets contracts tab CSV",
-  "updatedAt": "2026-12-20T23:58:37+00:00",
-  "changedAt": "2026-12-20T17:31:30+00:00",
-  "signature": "dd2060896c5e1837ca4fb9d21b79b43fcb183cc286d1ba47342328bfdbeff3be",
+  "updatedAt": "2026-12-21T05:24:57+00:00",
+  "changedAt": "2026-12-21T05:24:57+00:00",
+  "signature": "3c203a400762fdf7a47cee2e6a48dde91e44cefb767afa4b33585a80839c2333",
   "records": [
+    {
+      "manager": "اتحاد مصطفی",
+      "month": "140509",
+      "contract": "فرانچایز بم بروات"
+    },
     {
       "manager": "اتحاد مصطفی",
       "month": "140509",
@@ -29,6 +34,11 @@
       "manager": "اسگندری حجت",
       "month": "140509",
       "contract": "فرانچایز گرگان لشگر"
+    },
+    {
+      "manager": "اسگندری حجت",
+      "month": "140509",
+      "contract": "فرانچایز چالوس علویکلا"
     },
     {
       "manager": "اسگندری حجت",
@@ -324,11 +334,6 @@
       "manager": "وجدان رضا",
       "month": "140509",
       "contract": "ارومیه فدک قهاری"
-    },
-    {
-      "manager": "یزد",
-      "month": "140509",
-      "contract": "فرانچایز اشکذر باغات"
     },
     {
       "manager": "یزد",

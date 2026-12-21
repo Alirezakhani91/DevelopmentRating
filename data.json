@@ -1,17 +1,17 @@
 {
   "success": true,
   "source": "Google Sheets published CSV",
-  "updatedAt": "2026-12-20T23:58:36+00:00",
-  "signature": "28c142d4e1f1e34a7989d0f4bcdecb93e93532582828243a694c686cb72033af",
+  "updatedAt": "2026-12-21T05:24:55+00:00",
+  "signature": "d41da3720aefb82489bb63fdd731eb3f898e3b0dee59201b6e47cb82bbf248be",
   "data": [
     {
       "name": "اتحاد مصطفی",
       "exec": "حسینی نسب عماد",
       "target": 32,
       "hq": 20,
-      "fr": 5,
-      "contracts": 25,
-      "remaining": 7,
+      "fr": 6,
+      "contracts": 26,
+      "remaining": 6,
       "completing": 3,
       "weeklyCommit": 1,
       "monthlyCommit": null,
@@ -121,9 +121,9 @@
       "exec": "حسینی نسب عماد",
       "target": 15,
       "hq": 8,
-      "fr": 1,
-      "contracts": 9,
-      "remaining": 6,
+      "fr": 0,
+      "contracts": 8,
+      "remaining": 7,
       "completing": 1,
       "weeklyCommit": null,
       "monthlyCommit": 4,
@@ -331,9 +331,9 @@
       "exec": "محالی میثم",
       "target": 42,
       "hq": 9,
-      "fr": 6,
-      "contracts": 15,
-      "remaining": 27,
+      "fr": 7,
+      "contracts": 16,
+      "remaining": 26,
       "completing": 7,
       "weeklyCommit": 3,
       "monthlyCommit": 15,
@@ -355,5 +355,5 @@
       "monthlyPlannedRemaining": null
     }
   ],
-  "changedAt": "2026-12-20T17:31:29+00:00"
+  "changedAt": "2026-12-21T05:24:55+00:00"
 }
