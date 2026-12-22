@@ -1,8 +1,8 @@
 {
   "success": true,
   "source": "Google Sheets published CSV",
-  "updatedAt": "2026-12-22T10:02:04+00:00",
-  "signature": "f3278bc893220b911d30dd1a726a41035eb5c6fcb380909f852be4cd7d6c9b63",
+  "updatedAt": "2026-12-22T17:30:44+00:00",
+  "signature": "51f3e574e3d17656bcd6e436a961c32baa049f97e262aeb5059ee0e5073ad473",
   "data": [
     {
       "name": "اتحاد مصطفی",
@@ -92,10 +92,10 @@
       "name": "جعفری رضا",
       "exec": "نوری فرید",
       "target": 36,
-      "hq": 19,
+      "hq": 20,
       "fr": 1,
-      "contracts": 20,
-      "remaining": 16,
+      "contracts": 21,
+      "remaining": 15,
       "completing": 2,
       "weeklyCommit": 2,
       "monthlyCommit": 6,
@@ -106,10 +106,10 @@
       "name": "کلالی مهیار",
       "exec": "محالی میثم",
       "target": 45,
-      "hq": 16,
+      "hq": 17,
       "fr": 8,
-      "contracts": 24,
-      "remaining": 21,
+      "contracts": 25,
+      "remaining": 20,
       "completing": 5,
       "weeklyCommit": 4,
       "monthlyCommit": 14,
@@ -232,10 +232,10 @@
       "name": "وجدان رضا",
       "exec": "هم مسلک بهمن",
       "target": 29,
-      "hq": 8,
+      "hq": 9,
       "fr": 6,
-      "contracts": 14,
-      "remaining": 15,
+      "contracts": 15,
+      "remaining": 14,
       "completing": 10,
       "weeklyCommit": 3,
       "monthlyCommit": 7,
@@ -274,10 +274,10 @@
       "name": "بختیاریان رضا",
       "exec": "محسنی مجید",
       "target": 26,
-      "hq": 5,
+      "hq": 6,
       "fr": 7,
-      "contracts": 12,
-      "remaining": 14,
+      "contracts": 13,
+      "remaining": 13,
       "completing": 4,
       "weeklyCommit": 3,
       "monthlyCommit": 8,
@@ -355,5 +355,5 @@
       "monthlyPlannedRemaining": null
     }
   ],
-  "changedAt": "2026-12-22T10:02:04+00:00"
+  "changedAt": "2026-12-22T17:30:44+00:00"
 }
