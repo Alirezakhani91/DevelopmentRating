@@ -1,8 +1,8 @@
 {
   "success": true,
   "source": "Google Sheets published CSV",
-  "updatedAt": "2026-12-26T07:52:29+00:00",
-  "signature": "51f3e574e3d17656bcd6e436a961c32baa049f97e262aeb5059ee0e5073ad473",
+  "updatedAt": "2026-12-26T14:51:46+00:00",
+  "signature": "1dee8a65fc821aab3ea001cb118e95a765166d74bba2eb6ba0ba3c6e65021609",
   "data": [
     {
       "name": "اتحاد مصطفی",
@@ -107,9 +107,9 @@
       "exec": "محالی میثم",
       "target": 45,
       "hq": 17,
-      "fr": 8,
-      "contracts": 25,
-      "remaining": 20,
+      "fr": 9,
+      "contracts": 26,
+      "remaining": 19,
       "completing": 5,
       "weeklyCommit": 4,
       "monthlyCommit": 14,
@@ -355,5 +355,5 @@
       "monthlyPlannedRemaining": null
     }
   ],
-  "changedAt": "2026-12-22T17:30:44+00:00"
+  "changedAt": "2026-12-26T14:51:46+00:00"
 }
