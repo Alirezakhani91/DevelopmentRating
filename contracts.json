@@ -1,9 +1,9 @@
 {
   "success": true,
   "source": "Google Sheets contracts tab CSV",
-  "updatedAt": "2026-12-27T02:30:23+00:00",
-  "changedAt": "2026-12-26T14:51:46+00:00",
-  "signature": "af366dce5965e060adc45b8c995f7aabc3dc40227b507d73f2e5d72c88ec029e",
+  "updatedAt": "2026-12-27T09:24:52+00:00",
+  "changedAt": "2026-12-27T09:24:52+00:00",
+  "signature": "b1edbb9d04e3ee6ae822949a09ba20883e45306876d645fab1caf66d06c41244",
   "records": [
     {
       "manager": "اتحاد مصطفی",
@@ -193,11 +193,6 @@
     {
       "manager": "سلمان زاده کیوان",
       "month": "140509",
-      "contract": "فرانچایز نظرآباد تنکمان"
-    },
-    {
-      "manager": "سلمان زاده کیوان",
-      "month": "140509",
       "contract": "کرج ماهدشت"
     },
     {
@@ -348,17 +343,17 @@
     {
       "manager": "منجزی وند رضا",
       "month": "140509",
+      "contract": "اصفهان ابن سینا"
+    },
+    {
+      "manager": "منجزی وند رضا",
+      "month": "140509",
       "contract": "اصفهان ملک‌شهر ۱۷ شهریور"
     },
     {
       "manager": "منجزی وند رضا",
       "month": "140509",
       "contract": "اصفهان شیخ طوسی"
-    },
-    {
-      "manager": "منجزی وند رضا",
-      "month": "140509",
-      "contract": "اصفهان ابن سینا"
     },
     {
       "manager": "وجدان رضا",
