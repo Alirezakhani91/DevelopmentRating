@@ -1,9 +1,9 @@
 {
   "success": true,
   "source": "Google Sheets contracts tab CSV",
-  "updatedAt": "2026-12-28T07:59:47+00:00",
-  "changedAt": "2026-12-28T07:59:47+00:00",
-  "signature": "126a819639556864d6352ebd2fdaee04fc6cc3f25ba712ec654e9c1795a42174",
+  "updatedAt": "2026-12-28T18:56:04+00:00",
+  "changedAt": "2026-12-28T18:56:04+00:00",
+  "signature": "437b4d7313020e08faa91cb8b7792cb1b102c4a76041b8d82cba95cb1d8572bc",
   "records": [
     {
       "manager": "اتحاد مصطفی",
@@ -58,7 +58,7 @@
     {
       "manager": "بختیاریان رضا",
       "month": "140509",
-      "contract": "اهواز دی"
+      "contract": "اهواز گلستان دی"
     },
     {
       "manager": "بختیاریان رضا",
