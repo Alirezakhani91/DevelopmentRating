@@ -1,9 +1,9 @@
 {
   "success": true,
   "source": "Google Sheets contracts tab CSV",
-  "updatedAt": "2026-12-29T09:50:18+00:00",
-  "changedAt": "2026-12-29T09:50:18+00:00",
-  "signature": "855f9247de1bf0c9a956fe666c26706520be76385455667f3b60c79f7083b776",
+  "updatedAt": "2026-12-29T17:39:11+00:00",
+  "changedAt": "2026-12-29T17:39:11+00:00",
+  "signature": "979a38f860592cf107ea904fe1187e16833727a68aa71ef79b448c7f641bbb91",
   "records": [
     {
       "manager": "اتحاد مصطفی",
@@ -166,6 +166,11 @@
       "contract": "عنبرآباد امام"
     },
     {
+      "manager": "حسن زاده سید امین",
+      "month": "140510",
+      "contract": "کهنوج ۲۲بهمن"
+    },
+    {
       "manager": "دشت افکن مهدی",
       "month": "140509",
       "contract": "شهر قدس کاووسیه"
@@ -234,6 +239,11 @@
       "manager": "صادقی سعید",
       "month": "140509",
       "contract": "خوی آزادگان"
+    },
+    {
+      "manager": "صادقی سعید",
+      "month": "140510",
+      "contract": "سلماس چمران"
     },
     {
       "manager": "عابد مجتبی",
@@ -384,6 +394,11 @@
       "manager": "وجدان رضا",
       "month": "140509",
       "contract": "ارومیه فدک قهاری"
+    },
+    {
+      "manager": "وجدان رضا",
+      "month": "140509",
+      "contract": "ارومیه ولیعصر"
     },
     {
       "manager": "وجدان رضا",
