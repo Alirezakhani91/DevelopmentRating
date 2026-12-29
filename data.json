@@ -1,8 +1,8 @@
 {
   "success": true,
   "source": "Google Sheets published CSV",
-  "updatedAt": "2026-12-29T02:20:45+00:00",
-  "signature": "9da6a46e8c91547c3918057aeef0d7d7dce59094ec33f869ae60c51f32f6ebd5",
+  "updatedAt": "2026-12-29T09:50:16+00:00",
+  "signature": "4e77fb4f7d205ec815376b6d6b03eef2948c270ef7d4945a6ed96d98b517114e",
   "data": [
     {
       "name": "اتحاد مصطفی",
@@ -21,11 +21,11 @@
     {
       "name": "بهنان مسعود",
       "exec": "محالی میثم",
-      "target": 27,
+      "target": 33,
       "hq": 18,
       "fr": 3,
       "contracts": 21,
-      "remaining": 6,
+      "remaining": 12,
       "completing": 1,
       "weeklyCommit": 3,
       "monthlyCommit": 10,
@@ -42,7 +42,7 @@
       "remaining": 11,
       "completing": 9,
       "weeklyCommit": 1,
-      "monthlyCommit": 5,
+      "monthlyCommit": 9,
       "weeklyPlannedRemaining": 11,
       "monthlyPlannedRemaining": 7
     },
@@ -56,18 +56,18 @@
       "remaining": 10,
       "completing": 6,
       "weeklyCommit": 4,
-      "monthlyCommit": 5,
+      "monthlyCommit": 7,
       "weeklyPlannedRemaining": 6,
       "monthlyPlannedRemaining": 5
     },
     {
       "name": "مرزبان یزدان",
       "exec": "محسنی مجید",
-      "target": 29,
+      "target": 31,
       "hq": 7,
       "fr": 12,
       "contracts": 19,
-      "remaining": 10,
+      "remaining": 12,
       "completing": 21,
       "weeklyCommit": 2,
       "monthlyCommit": 5,
@@ -84,7 +84,7 @@
       "remaining": 11,
       "completing": 9,
       "weeklyCommit": null,
-      "monthlyCommit": 6,
+      "monthlyCommit": 14,
       "weeklyPlannedRemaining": null,
       "monthlyPlannedRemaining": 9
     },
@@ -133,11 +133,11 @@
     {
       "name": "منجزی وند رضا",
       "exec": "محالی میثم",
-      "target": 24,
+      "target": 26,
       "hq": 12,
       "fr": 1,
       "contracts": 13,
-      "remaining": 11,
+      "remaining": 13,
       "completing": 7,
       "weeklyCommit": 3,
       "monthlyCommit": 10,
@@ -147,11 +147,11 @@
     {
       "name": "فارسی علی",
       "exec": "محسنی مجید",
-      "target": 18,
+      "target": 20,
       "hq": 1,
       "fr": 9,
       "contracts": 10,
-      "remaining": 8,
+      "remaining": 10,
       "completing": 6,
       "weeklyCommit": 2,
       "monthlyCommit": 5,
@@ -182,7 +182,7 @@
       "remaining": 12,
       "completing": 0,
       "weeklyCommit": 2,
-      "monthlyCommit": 7,
+      "monthlyCommit": 11,
       "weeklyPlannedRemaining": 14,
       "monthlyPlannedRemaining": 9
     },
@@ -196,7 +196,7 @@
       "remaining": 14,
       "completing": 9,
       "weeklyCommit": 2,
-      "monthlyCommit": 15,
+      "monthlyCommit": 16,
       "weeklyPlannedRemaining": 18,
       "monthlyPlannedRemaining": 5
     },
@@ -204,13 +204,13 @@
       "name": "سلمان زاده کیوان",
       "exec": "نوری فرید",
       "target": 52,
-      "hq": 22,
+      "hq": 23,
       "fr": 5,
-      "contracts": 27,
-      "remaining": 25,
+      "contracts": 28,
+      "remaining": 24,
       "completing": 3,
       "weeklyCommit": 3,
-      "monthlyCommit": 9,
+      "monthlyCommit": 20,
       "weeklyPlannedRemaining": 26,
       "monthlyPlannedRemaining": 20
     },
@@ -224,7 +224,7 @@
       "remaining": 20,
       "completing": 3,
       "weeklyCommit": 3,
-      "monthlyCommit": 8,
+      "monthlyCommit": 18,
       "weeklyPlannedRemaining": 23,
       "monthlyPlannedRemaining": 18
     },
@@ -266,7 +266,7 @@
       "remaining": 26,
       "completing": 1,
       "weeklyCommit": 4,
-      "monthlyCommit": 9,
+      "monthlyCommit": 18,
       "weeklyPlannedRemaining": 24,
       "monthlyPlannedRemaining": 19
     },
@@ -315,11 +315,11 @@
     {
       "name": "قدرتی میلاد",
       "exec": "محسنی مجید",
-      "target": 26,
+      "target": 22,
       "hq": 5,
       "fr": 4,
       "contracts": 9,
-      "remaining": 17,
+      "remaining": 13,
       "completing": 4,
       "weeklyCommit": 3,
       "monthlyCommit": 8,
@@ -355,5 +355,5 @@
       "monthlyPlannedRemaining": null
     }
   ],
-  "changedAt": "2026-12-28T07:59:45+00:00"
+  "changedAt": "2026-12-29T09:50:16+00:00"
 }
