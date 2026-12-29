@@ -133,30 +133,10 @@ function parseCSV(txt){let rows=[],row=[],v='',q=false;txt=txt.replace(/^\uFEFF/
 function parseRows(rows){if(!rows.length||HEADERS.some((h,i)=>clean(rows[0][i])!==h))throw Error('ستون‌های شیت با ساختار ۱۵ ستونی مورد انتظار تطابق ندارند');let data=[];for(const r of rows.slice(1)){let name=clean(r[0]),target=toNum(r[2]);if(!name||!target||target<=0)continue;let d={name,exec:clean(r[1])||'تعیین نشده',target,hq:toNum(r[3]),fr:toNum(r[4]),contracts:toNum(r[5]),remaining:toNum(r[6]),completing:toNum(r[9])??0,weeklyCommit:toNum(r[11]),monthlyCommit:toNum(r[12]),weeklyPlannedRemaining:toNum(r[13]),monthlyPlannedRemaining:toNum(r[14])};if(d.hq===null||d.fr===null||d.contracts!==d.hq+d.fr||d.remaining!==d.target-d.contracts)throw Error('مغایرت عددی در ردیف '+name);data.push(d)}if(data.length<20||data.length>40)throw Error('تعداد مناطق خارج از محدوده مورد انتظار');return data}
 function normalizeData(data){if(!Array.isArray(data)||data.length<20)throw Error('فایل داده ناقص است');return data.map(d=>{let x={...d};for(let k of ['target','hq','fr','contracts','remaining','completing','weeklyCommit','monthlyCommit','weeklyPlannedRemaining','monthlyPlannedRemaining']){x[k]=x[k]===null||x[k]===undefined||x[k]===''?null:Number(x[k]);if(x[k]!==null&&!Number.isFinite(x[k]))x[k]=null}x.name=clean(x.name);x.exec=clean(x.exec);if(x.target<=0||x.contracts!==x.hq+x.fr)throw Error('مغایرت مجموع قرارداد در '+x.name);if(x.remaining===null)x.remaining=x.target-x.contracts;if(x.remaining!==x.target-x.contracts)throw Error('مغایرت مانده هدف در '+x.name);return x})}
 function setStatus(msg,kind='warn'){const el=$('status');el.textContent=msg;el.className='state '+kind}
-function mergeGilan(data){
-  const west=data.find(x=>clean(x.name)==='غرب گیلان');
-  const east=data.find(x=>clean(x.name)==='پاشایی بهنام');
-  if(!west||!east)return [...data];
-  const sub=[west,east];
-  const sum=k=>sub.reduce((total,item)=>total+(item[k]??0),0);
-  const grouped={
-    name:'گیلان',
-    exec:west.exec===east.exec?west.exec:west.exec+' / '+east.exec,
-    target:sum('target'),hq:sum('hq'),fr:sum('fr'),
-    contracts:sum('contracts'),remaining:sum('remaining'),
-    completing:sum('completing'),subregions:sub
-  };
-  for(const p of ['weekly','monthly']){
-    const ck=p+'Commit',rk=p+'PlannedRemaining';
-    const active=sub.filter(item=>item[ck]!==null);
-    if(active.length===0){grouped[ck]=null;grouped[rk]=null;continue;}
-    grouped[ck]=active.reduce((total,item)=>total+item[ck],0);
-    // For a subregion without a commitment, its current remainder contributes
-    // to the combined remainder, but no fabricated commitment is assigned.
-    grouped[rk]=active.every(item=>item[rk]!==null) ? sub.reduce((total,item)=>total+
-      (item[ck]!==null?item[rk]:item.remaining),0) : null;
-  }
-  return [...data.filter(x=>x!==west&&x!==east),grouped];
+// Preserve both source rows independently. No dashboard-side merger.
+function mergeGilan(data){return [...data]}
+function displayRegionName(name){
+  return clean(name)==='پاشایی بهنام'?'پاشایی بهنام (شرق گیلان)':name;
 }
 // یک مبنای واحد برای عملکرد واقعی، مستقل از نوع تعهد.
 // مبنا = تعهد ثبت شده + مانده هدف وعده داده شده در همان جلسه.
@@ -300,7 +280,10 @@ const CONTRACT_SHEET_ID='14Lt1ZKK3aoNSfrsi-FzKbLVEQzOp5nzzc5KFf_mILBU';
 const CONTRACT_GID='639599202';
 const CONTRACT_PUBLISHED_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQb-14w0moHzpHPQfsrZ8doUrIfJMmw2019w6YSLvGOaJjQYxxHW7xG5U-HMQHEu6J-elWNNoVu14Fp/pub?gid=639599202&single=true&output=csv';
 const CONTRACT_PUBLISHED_GVIZ='https://docs.google.com/spreadsheets/d/e/2PACX-1vQb-14w0moHzpHPQfsrZ8doUrIfJMmw2019w6YSLvGOaJjQYxxHW7xG5U-HMQHEu6J-elWNNoVu14Fp/gviz/tq?gid=639599202';
-const contractKey=s=>clean(s).replace(/[\u200c\u200f\u200e\u0640\-–—_.,،؛\s]/g,'').toLowerCase();
+const contractKey=s=>{
+  const key=clean(s).replace(/[\u200c\u200f\u200e\u0640\-–—_.,،؛\s]/g,'').toLowerCase();
+  return key==='شرقگیلان'||key==='پاشاییبهنامشرقگیلان'?'پاشاییبهنام':key;
+};
 function parseContractRecords(rows){
   const normalized=rows.map(r=>Array.isArray(r)?r.map(x=>clean(x)):[]);
   const heading=normalized.findIndex(r=>contractKey(r[0])===contractKey('مدیر منطقه') && contractKey(r[2])===contractKey('قرارداد'));
@@ -405,7 +388,7 @@ function showContracts(scope,name){
   const regions=scope==='exec'?ALL.filter(d=>d.exec===name).map(d=>d.name):scope==='region'?(mergeGilan(ALL).find(d=>d.name===name)?.subregions?.map(x=>x.name)||[name]):[];
   const keys=new Set(regions.map(contractKey));
   const matching=contractsInPeriod().filter(r=>scope==='all'||keys.has(contractKey(r.manager)));
-  $('contractTitle').textContent=scope==='all'?'تمام قراردادها '+contractPeriodLabel():scope==='exec'?'قراردادهای مدیر اجرایی: '+name:'قراردادهای منطقه: '+name;
+  $('contractTitle').textContent=scope==='all'?'تمام قراردادها '+contractPeriodLabel():scope==='exec'?'قراردادهای مدیر اجرایی: '+name:'قراردادهای منطقه: '+displayRegionName(name);
   $('contractSubTitle').textContent=fmt(matching.length)+' نام قرارداد · '+contractPeriodLabel()+' · '+CONTRACT_FEED;
   $('contractList').innerHTML=matching.length?matching.map((r,i)=>`<div class="contract-line"><span>${fmt(i+1)}</span><strong>${safe(r.contract)}</strong><span>${safe(r.manager)}</span><span class="contract-date">${safe(r.month)}</span></div>`).join(''):'<p class="small">برای این مدیر منطقه در بازه انتخاب‌شده نام قراردادی ثبت نشده است.</p>';
   const unresolved=contractsInPeriod().filter(r=>!ALL.some(d=>contractKey(d.name)===contractKey(r.manager)));
@@ -419,7 +402,7 @@ function render(){
  if(!ALL.length)return;
  const search=clean($('q').value).toLowerCase(), executive=$('ex').value, mode=$('sort').value, filter=$('commitFilter').value;
  const grouped=mergeGilan(ALL);
- let shown=grouped.filter(d=>(!executive||d.exec===executive||(d.subregions||[]).some(x=>x.exec===executive))&&(!search||(d.name+' '+d.exec+' '+(d.subregions||[]).map(x=>x.name).join(' ')).toLowerCase().includes(search))&&(!filter||(filter==='unassigned'&&!evaluation(d,'monthly').assigned)||(filter==='behind'&&evaluation(d,'monthly').assigned&&evaluation(d,'monthly').delta!==null&&evaluation(d,'monthly').delta>0)||(filter==='met'&&evaluation(d,'monthly').assigned&&evaluation(d,'monthly').delta===0)));
+ let shown=grouped.filter(d=>(!executive||d.exec===executive||(d.subregions||[]).some(x=>x.exec===executive))&&(!search||(d.name+' '+displayRegionName(d.name)+' '+d.exec+' '+(d.subregions||[]).map(x=>x.name).join(' ')).toLowerCase().includes(search))&&(!filter||(filter==='unassigned'&&!evaluation(d,'monthly').assigned)||(filter==='behind'&&evaluation(d,'monthly').assigned&&evaluation(d,'monthly').delta!==null&&evaluation(d,'monthly').delta>0)||(filter==='met'&&evaluation(d,'monthly').assigned&&evaluation(d,'monthly').delta===0)));
  const sortval=d=>mode==='contracts'?d.contracts:mode==='remaining'?d.remaining:mode==='monthly'?(evaluation(d,'monthly').delta!==null?evaluation(d,'monthly').delta:Infinity):d.contracts/d.target;
  shown.sort((a,b)=>(mode==='remaining'||mode==='monthly'?sortval(a)-sortval(b):sortval(b)-sortval(a))||(b.contracts/b.target-a.contracts/a.target));
  $('regionCount').textContent=fmt(shown.length)+' کارت از '+fmt(grouped.length)+' منطقه';
@@ -441,7 +424,7 @@ function render(){
  ['تعداد مناطق',fmt(grouped.length),`${fmt(shown.length)} کارت قابل نمایش`,'#58cfdb']
  ];
  $('kpis').innerHTML=stats.map(s=>`<div class="kpi" style="--c:${s[3]}"><span>${s[0]}</span><strong>${s[1]}</strong><small>${s[2]}</small></div>`).join('');
- const baseForExec=grouped.flatMap(d=>d.subregions&&new Set(d.subregions.map(x=>x.exec)).size>1?d.subregions:[d]).filter(d=>(!executive||d.exec===executive)&&(!search||(d.name+' '+d.exec+' '+(d.subregions||[]).map(x=>x.name).join(' ')).toLowerCase().includes(search)));
+ const baseForExec=grouped.flatMap(d=>d.subregions&&new Set(d.subregions.map(x=>x.exec)).size>1?d.subregions:[d]).filter(d=>(!executive||d.exec===executive)&&(!search||(d.name+' '+displayRegionName(d.name)+' '+d.exec+' '+(d.subregions||[]).map(x=>x.name).join(' ')).toLowerCase().includes(search)));
  const execMap=new Map();
  baseForExec.forEach(d=>{
    let g=execMap.get(d.exec)||{name:d.exec,target:0,contracts:0,remaining:0,regions:0,completing:0,monthlyCommit:0,monthlyAssigned:0,monthlyDone:0,monthlyUnknown:0,monthlyGap:0,actualDone:0,actualUnknown:0};
@@ -460,7 +443,7 @@ function render(){
    const g=executives[0], card=executiveCommitmentCard(g,'monthly');
    $('execs').innerHTML=`<div class="exec-focus-layout">${execCard(g,0,true)}${card?`<div class="exec-focus-commitments single">${card}</div>`:`<div class="exec-focus-empty">تعهد ماهانه‌ای ثبت نشده است. قرارداد آورده‌شده کل مناطق: ${fmt(g.actualDone)}</div>`}</div>`;
  }else $('execs').innerHTML=executives.map((g,i)=>execCard(g,i,false)).join('')||'<p class="small">برای این فیلتر، مدیر اجرایی قابل نمایش نیست.</p>';
- $('regions').innerHTML=shown.map((d,i)=>{const p=d.contracts/d.target*100,accent=p>=60?'#16d5a0':p>=45?'#5c9cff':p>=35?'#ffc766':'#ff7388';return `<article class="region" style="--accent:${accent}"><div class="regionhead"><div class="rank">${fmt(i+1)}</div><div class="identity"><h3>${safe(d.name)}</h3><p>مدیر اجرایی: ${safe(d.exec)}</p><div class="contract-month-total">قرارداد آورده‌شده از آذر: <strong>${fmt(countBrought(d))}</strong></div><button class="contract-link" type="button" onclick="showContracts('region',decodeURIComponent('${encodeURIComponent(d.name)}'))">مشاهده نام قراردادها</button></div><div class="mini ach"><label>پیشرفت سالانه</label><strong>${pct(p)}</strong><small>${fmt(d.contracts)} از هدف ${fmt(d.target)}</small></div><div class="mini"><label>قرارداد نهایی‌شده</label><strong>${fmt(d.contracts)}</strong><small>ستادی ${fmt(d.hq)} · فرانچایز ${fmt(d.fr)}</small></div><div class="mini"><label>مانده هدف قراردادی سال</label><strong>${fmt(d.remaining)}</strong><small>قرارداد باقی‌مانده</small></div><div class="mini"><label>فرانچایز در حال تکمیل مدارک</label><strong>${fmt(d.completing)}</strong><small>خارج از تحقق قطعی</small></div></div>${commitmentsHTML(d)}</article>`}).join('')||'<p class="small">موردی با این فیلتر پیدا نشد.</p>';
+ $('regions').innerHTML=shown.map((d,i)=>{const p=d.contracts/d.target*100,accent=p>=60?'#16d5a0':p>=45?'#5c9cff':p>=35?'#ffc766':'#ff7388';return `<article class="region" style="--accent:${accent}"><div class="regionhead"><div class="rank">${fmt(i+1)}</div><div class="identity"><h3>${safe(displayRegionName(d.name))}</h3><p>مدیر اجرایی: ${safe(d.exec)}</p><div class="contract-month-total">قرارداد آورده‌شده از آذر: <strong>${fmt(countBrought(d))}</strong></div><button class="contract-link" type="button" onclick="showContracts('region',decodeURIComponent('${encodeURIComponent(d.name)}'))">مشاهده نام قراردادها</button></div><div class="mini ach"><label>پیشرفت سالانه</label><strong>${pct(p)}</strong><small>${fmt(d.contracts)} از هدف ${fmt(d.target)}</small></div><div class="mini"><label>قرارداد نهایی‌شده</label><strong>${fmt(d.contracts)}</strong><small>ستادی ${fmt(d.hq)} · فرانچایز ${fmt(d.fr)}</small></div><div class="mini"><label>مانده هدف قراردادی سال</label><strong>${fmt(d.remaining)}</strong><small>قرارداد باقی‌مانده</small></div><div class="mini"><label>فرانچایز در حال تکمیل مدارک</label><strong>${fmt(d.completing)}</strong><small>خارج از تحقق قطعی</small></div></div>${commitmentsHTML(d)}</article>`}).join('')||'<p class="small">موردی با این فیلتر پیدا نشد.</p>';
  const unmatched=contractsInPeriod().filter(r=>!ALL.some(d=>contractKey(d.name)===contractKey(r.manager)));
  const warnings=[];
  if(unmatched.length)warnings.push(fmt(unmatched.length)+' نام قرارداد با عنوان مدیر/منطقه نامنطبق (بدون تخصیص): '+[...new Set(unmatched.map(x=>x.manager))].map(safe).join('، '));
